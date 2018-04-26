@@ -73,10 +73,10 @@ Okay the most difficult part of the setup is correct settings configuration. Her
 # "resources" section
 * This section defines some web resource URLs which the bot will use
 
-"notifications" section - settings for notifications module
-* checkIntervalInMinutes - time interval in minutes to run new notifications check. Due to natural delay in notifications on CCP side it is not wise to set it lower than 2 minutes.
-* keys - the list of character keys which will be authorized to share their notifications
-  * key1 - key names must be UNIQUE
-    * characterID - text character ID 
-    * overrideChannel - numeric channel ID. if specified then all notification messages will go into this Discord channel
-* filters - the list of notifications to process. Each entry represents EVE official notification type name and channel value defining where to send the message
+### "notifications" section - settings for notifications module
+* **checkIntervalInMinutes** - time interval in minutes to run new notifications check. Due to natural delay in notifications on CCP side it is not wise to set it lower than 2 minutes.
+* **keys** - the list of character keys which will be authorized to share their notifications
+  * **key1** - key names must be UNIQUE
+    * **characterID** - text character ID 
+    * **overrideChannel** - numeric channel ID. if specified then all notification messages will go into this Discord channel
+* **filters** - the list of notifications to process. Each entry represents EVE official notification type name and channel value defining where to send the message
