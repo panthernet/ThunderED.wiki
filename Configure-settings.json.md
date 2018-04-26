@@ -40,7 +40,7 @@ Okay the most difficult part of the setup is correct settings configuration. Her
 * **radiusChannel** - radius KM channel ID
 * **radiusSystem** - radius central system name
 * **groupsConfig** - groups for KM filtering
-  *  **group1** - each group name should be UNIQUE
+  * **group1** - each group name should be UNIQUE
     * **name** - this name will be posted along the KM
     * **discordChannel** - (REQUIRED)numeric ID of the Discord channel to post KMs of this group into
     * **corpID** - (REQUIRED or use allianceID) numeric corporation ID. Specify to fetch all KMs for this corporation. Mutually exclusive with allianceID.
