@@ -64,7 +64,19 @@ Okay the most difficult part of the setup is correct settings configuration. Her
 * **enforceCorpTickers** - automatically assign corp tickers to users
 * **enforceCharName** - automatically assign character names to users (setup Discord group to disallow name change also)
 * **authGroups** - the list of groups to filter auth requests
-  * **group1**
-    * **corpID** - numeric corporation ID. Mutually excusive with allianceID.
-    * **allianceID** - numeric corporation ID. Mutually excusive with corpID.
-    * **corpMemberRole**
+  * **group1** - groups must have UNIQUE names
+    * **corpID** - numeric corporation ID. You can leave it 0 if you want o filter by entire alliance.
+    * **allianceID** - numeric alliance ID. Checked ADDITIVELY after the corpID.
+    * **corpMemberRole** - exact Discord role name to assign on corpID match    
+    * **allianceMemberRole** - exact Discord role name to assign on allianceID match
+
+# "resources" section
+* This section defines some web resource URLs which the bot will use
+
+"notifications" section - settings for notifications module
+* checkIntervalInMinutes - time interval in minutes to run new notifications check. Due to natural delay in notifications on CCP side it is not wise to set it lower than 2 minutes.
+* keys - the list of character keys which will be authorized to share their notifications
+  * key1 - key names must be UNIQUE
+    * characterID - text character ID 
+    * overrideChannel - numeric channel ID. if specified then all notification messages will go into this Discord channel
+* filters - the list of notifications to process. Each entry represents EVE official notification type name and channel value defining where to send the message
