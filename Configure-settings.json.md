@@ -40,13 +40,31 @@ Okay the most difficult part of the setup is correct settings configuration. Her
 * **groupsConfig** - groups for KM filtering
   *  **group1** - each group name should be UNIQUE
     * **name** - this name will be posted along the KM
-  * **discordChannel** - (REQUIRED)numeric ID of the Discord channel to post KMs of this group into
-  * **corpID** - (REQUIRED or use allianceID) numeric corporation ID. Specify to fetch all KMs for this corporation. Mutually exclusive with allianceID.
-  * **allianceID** - (REQUIRED or use corpID) numeric alliance ID. Specify to fetch all KMs for this alliance. Mutually exclusive with corpID.
-  * **minimumValue** - minimum KM ISK value
-  * **minimumLossValue** - minimum loss KM ISK value
-  * **bigKillValue** - minimum KM ISK value to be considered as BIG for this group
-  * **bigKillChannel** - post BIG KMs to separate channel. Numeric channel ID value.
-  * **bigKillSendToGeneralToo** - also post big kills to the channel specified in **discordChannel** setting
+    * **discordChannel** - (REQUIRED)numeric ID of the Discord channel to post KMs of this group into
+    * **corpID** - (REQUIRED or use allianceID) numeric corporation ID. Specify to fetch all KMs for this corporation. Mutually exclusive with allianceID.
+    * **allianceID** - (REQUIRED or use corpID) numeric alliance ID. Specify to fetch all KMs for this alliance. Mutually exclusive with corpID.
+    * **minimumValue** - minimum KM ISK value
+    * **minimumLossValue** - minimum loss KM ISK value
+    * **bigKillValue** - minimum KM ISK value to be considered as BIG for this group
+    * **bigKillChannel** - post BIG KMs to separate channel. Numeric channel ID value.
+    * **bigKillSendToGeneralToo** - also post big kills to the channel specified in **discordChannel** setting
 
-**"auth" section** - settings for authWeb and authCheck modules
+### "auth" section - settings for authWeb and authCheck modules
+* **authCheckIntervalMinutes** - time interval in minutes to run auth checks of existing users
+* **discordUrl** - Discord group invitation url
+* **webAuthListenIP** - (REQUIRED) text IP address which the bot will listen for authentication requests
+* **webAuthListenPort** - (REQUIRED) numeric port value
+* **authUrl** - authentication URL which will be displayed to end users
+* **callbackUrl** - (REQUIRED) callback url your bot will use to receive queries. Must be equal to the callback URL specified in CCP dev app. Generally will have the same address(or name) and port you've specified above
+* **ccpAppClientId** - (REQUIRED) text client ID from the CCP application
+* **ccpAppSecret** - (REQUIRED) text client code from the CCP application
+* **exemptDiscordRoles** - the list of DIscord rol names which will not be checked for authentication (admins etc.)
+* **authReportChannel** - numeric ID of the channel to report bot auth actions. Preferably for admins only. Leave 0 to disable.
+* **comAuthChannels** - (REQUIRED) the list of channels where !auth command is allowed
+* **enforceCorpTickers** - automatically assign corp tickers to users
+* **enforceCharName** - automatically assign character names to users (setup Discord group to disallow name change also)
+* **authGroups** - the list of groups to filter auth requests
+  * **group1**
+    * **corpID** - numeric corporation ID. Mutually excusive with allianceID.
+    * **allianceID** - numeric corporation ID. Mutually excusive with corpID.
+    * **corpMemberRole**
