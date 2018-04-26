@@ -79,4 +79,10 @@ Okay the most difficult part of the setup is correct settings configuration. Her
   * **key1** - key names must be UNIQUE
     * **characterID** - text character ID 
     * **overrideChannel** - numeric channel ID. if specified then all notification messages will go into this Discord channel
-* **filters** - the list of notifications to process. Each entry represents EVE official notification type name and channel value defining where to send the message
+* **filters** - the list of notifications to process. Each entry represents EVE official notification type name and channel value defining where to send the message. Only notification types listed in the default settings file are supported.
+
+### "motd" section (NOT IMPLEMENTED)
+### "fleetup" section (NOT IMPLEMENTED)
+
+### "jabber" section - settings for jabber integration module
+
