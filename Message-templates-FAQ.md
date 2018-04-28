@@ -15,11 +15,13 @@ Template syntax is very similar to Discord C# embed message form up. Processing 
 Template processor is very simple and fragile so do not try to insert or skip some symbols or whitespaces as it can ruin processing.
 
 **Possible Arguments**
+
 * Srict value written right inside: (0x0000ff)
 * Text value set in the double apostrophe closing: ("Text message")
 * No argument: ()
 
 **Available line variations**
+
 * .WithDescription("") - have one text argument. Description under the header.
 * .WithThumbnailUrl("") - one text argument that must contain valid URL. Displays image on the right.
 * .WithAuthor( - complex command that starts a series of subcommands and defines message header
@@ -35,9 +37,11 @@ Template processor is very simple and fragile so do not try to insert or skip so
 * .WithTimestamp() - no arguments. Adds message timestamp to the bottom.
 
 **How to handle variables**
+
 Simple as ever! Just inseret them inside the text argument body, for ex. "{victimName} is killed by {attackerName}".
 
 **Conditional variables**
+
 All variables that starts with is are treated as conditional (Boolean) and can be used as simple condition to display different commands. For example lets take **{isLoss}** variable. We can write following string:
 `#if {isLoss} .WithColor(0xff0000)`
 This command will color our message frame in red ONLY when **{isLoss}** variable value will be TRUE meaning it is a loss KM. Next we can write another command with condition using the **!** symbol as logical NOT:
