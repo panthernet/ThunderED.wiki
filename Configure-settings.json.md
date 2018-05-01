@@ -26,6 +26,8 @@ Contains general bot settings
 * **moduleJabber** - enable jabber integration module
 * **moduleMOTD** - (NOT IMPLEMENTED) enable channel MOTD module
 * **moduleNotificationFeed** - enable notifications feed module
+
+* **autoDailyStatsChannel** - will post daily stats for selected corps or alliances upon new day. Leave 0 to disable this feature.
 * **timeFormat** - preferred time format
 * **welcomeMessage** - display welcome message with authentication offer to all new users joining your Discord group hallway
 * **cachePurgeInterval** - time interval in minutes to purge all outdated cache
