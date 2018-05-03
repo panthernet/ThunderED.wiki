@@ -28,5 +28,5 @@ where
 ## EVE IDs
 ### Character, Corporation or Alliance ID
 1. Goto [Zkillboard.com](http://www.zkillboard.com)
-2. Find required character, corp or alliance and look at the browser URL. For example: https://zkillboard.com/alliance/99004333/
+2. Find required character, corp, alliance or system and look at the browser URL. For example: https://zkillboard.com/alliance/99004333/
 where 99004333 is your ID
