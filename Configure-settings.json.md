@@ -26,8 +26,8 @@ Contains general bot settings
 * **moduleJabber** - enable jabber integration module
 * **moduleMOTD** - (NOT IMPLEMENTED) enable channel MOTD module
 * **moduleNotificationFeed** - enable notifications feed module
+* **moduleStats** - enable !stat command module and auto-stats posting
 
-* **autoDailyStatsChannel** - will post daily stats for selected corps or alliances upon new day. Leave 0 to disable this feature.
 * **timeFormat** - preferred time format
 * **welcomeMessage** - display welcome message with authentication offer to all new users joining your Discord group hallway
 * **cachePurgeInterval** - time interval in minutes to purge all outdated cache
@@ -51,6 +51,10 @@ Contains settings for realiableKillFeed module. This module uses ZKill API to fe
     * **bigKillValue** - minimum KM ISK value to be considered as BIG for this group
     * **bigKillChannel** - post BIG KMs to separate channel. Numeric channel ID value. 0 to off.
 
+### "statsModule" section - settings for stats module
+* **autoDailyStatsChannel** - numeric discord channel ID for auto posting daily stats upon new day. Leave 0 to disable.
+* **autoDailyStatsDefaultCorp** - [REQUIRED or set alliance] autoDailyStat default numeric corporation ID to display stats for
+* **autoDailyStatsDefaultAlliace** - [REQUIRED or set corp] autoDailyStat default numeric alliance ID to display stats for
 
 ### "killFeed" section - settings for killFeed module
 Contains settings for killFeed module
