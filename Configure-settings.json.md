@@ -19,7 +19,8 @@ Contains general bot settings
 * **moduleAuthCheck** - enable auth check module which checks all authenticated users and strips roles if user has left your corp or alliance.
 * **moduleAuthWeb** - enable web authentication module which allows specified corp or alle members to join your Discord group
 * **moduleReliableKillFeed** - enable reliable kills feed module based on ZKill API
-* **moduleKillFeed** - enable live kills feed module based on ZKill RedisQ
+* **moduleLiveKillFeed** - enable live kills feed module based on ZKill RedisQ
+* **moduleRadiusKillFeed** - enable live radius kills feed around selected systems based on ZKill RedisQ
 * **modulePriceCheck** - enable price check module (!pc, !jita etc. commands)
 * **moduleTime** - enable eve time module (!time command)
 * **moduleFleetup** - (NOT IMPLEMENTED) enable fleetUp module
@@ -28,6 +29,7 @@ Contains general bot settings
 * **moduleNotificationFeed** - enable notifications feed module
 * **moduleStats** - enable !stat command module and auto-stats posting
 
+* **zkillLiveFeedRedisqID** - optional ZKill RedisQ queue number to fetch kills from. Could be any text value but make sure it is not simple and is quite unique.
 * **timeFormat** - preferred time format
 * **welcomeMessage** - display welcome message with authentication offer to all new users joining your Discord group hallway
 * **cachePurgeInterval** - time interval in minutes to purge all outdated cache
@@ -35,8 +37,23 @@ Contains general bot settings
 * **logSeverity** - log all the app messages by specified severity and above (Values: Info, Error, Critical)
 * **logNewNotifications** - FALSE by default. Set to TRUE if you want to log all raw notifications data the bot will fetch. This is needed to catch notifications which the bot could not yet process. Send me acquired data to add notifications you will like to be processed by the bot.
 
+### "statsModule" section
+* **autoDailyStatsChannel** - discord channel ID to post automated stats for specified corp or alliance upon each new day. Leave 0 to disable.
+* **autoDailyStatsDefaultCorp** - numeric corporation ID for auto daily stats
+* **autoDailyStatsDefaultAlliance** - numeric alliance ID for auto daily stats
+
+### "radiusKillFeedModule" section
+Contains settings for radiusKillFeedModule module. This module uses ZKill RedisQ to fetch live killmails as they're happening in EVE and filter it by specified radius around selected systems.
+* **groupsConfig** - can have several feeds (groups) defined
+  * **group1** - each group can have unique name which will be displayed in a message
+    * **radius** - numeric value of number of jump around specified system
+    * **radiusChannel** - discord channel ID to post messages
+    * **radiusSystemId** - numeric radius central system ID
+    * **minimumValue** - minimum ISK value to filter killmails
+
+
 ### "reliableKillFeed" section - settings for reliableKillFeed module
-Contains settings for realiableKillFeed module. This module uses ZKill API to fetch latest kills only for specified corp or ally. If you want live feed please use killFeed module.
+Contains settings for realiableKillFeed module. This module uses ZKill API to fetch latest kills only for specified corp or ally. If you want live feed please use liveKillFeed module.
 
 * **queryIntervalInSeconds** - number of seconds between query attempts. Should not be less than 10 as it can put app under heavy pressure.
 * **groupsConfig** - groups for KM filtering
@@ -56,16 +73,12 @@ Contains settings for realiableKillFeed module. This module uses ZKill API to fe
 * **autoDailyStatsDefaultCorp** - [REQUIRED or set alliance] autoDailyStat default numeric corporation ID to display stats for
 * **autoDailyStatsDefaultAlliace** - [REQUIRED or set corp] autoDailyStat default numeric alliance ID to display stats for
 
-### "killFeed" section - settings for killFeed module
-Contains settings for killFeed module
+### "liveKillFeed" section
+Contains settings for liveKillFeed module. This module uses ZKill RedisQ to fetch live killmails as they're happening in EVE. If you want reliable KM feed only for your corp or ally please use reliableKillFeed module.
 
 * **bigKill** - numeric value in ISK to consider the kill to be BIG enough
 * **bigKillChannel** - numeric channel ID to post all GLOBAL big kills in EVE, 0 to skip
 * **losses** - process losses
-* **reDisqID** - text value of the custom ZKillboard queue name for KM fetch
-* **radius** - set to some value in jumps for radius kill report to activate
-* **radiusChannel** - radius KM channel ID
-* **radiusSystem** - radius central system name
 * **groupsConfig** - groups for KM filtering
   * **group1** - each group name should be UNIQUE
     * **name** - this name will be posted along the KM
