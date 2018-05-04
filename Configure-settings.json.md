@@ -44,6 +44,7 @@ Contains general bot settings
 
 ### "radiusKillFeedModule" section
 Contains settings for radiusKillFeedModule module. This module uses ZKill RedisQ to fetch live killmails as they're happening in EVE and filter it by specified radius around selected systems.
+* **enableCache** - enable or disable caching. If you're getting many global KMs it might be better to disable it to free database from large chunks of one time data.
 * **groupsConfig** - can have several feeds (groups) defined
   * **group1** - each group can have unique name which will be displayed in a message
     * **radius** - numeric value of number of jump around specified system. Leave 0 and specify radiusSystemId to limit feed by only one system.
@@ -78,6 +79,7 @@ Contains settings for realiableKillFeed module. This module uses ZKill API to fe
 ### "liveKillFeed" section
 Contains settings for liveKillFeed module. This module uses ZKill RedisQ to fetch live killmails as they're happening in EVE. If you want reliable KM feed only for your corp or ally please use reliableKillFeed module.
 
+* **enableCache** - enable or disable caching. If you're getting many global KMs it might be better to disable it to free database from large chunks of one time data.
 * **bigKill** - numeric value in ISK to consider the kill to be BIG enough
 * **bigKillChannel** - numeric channel ID to post all GLOBAL big kills in EVE, 0 to skip
 * **losses** - process losses
