@@ -5,7 +5,7 @@ You can compile .NET core source code to self-sufficient distributive for many d
 2. Publish solution (win10-x64/Release by default)
 3. Copy results to your server
 4. Create Discord and CCP apps. ([Look here for a guide.](https://github.com/panthernet/ThunderED/wiki/How-to-get-all-required-data-for-settings))
-5. (Optional) Obtain static IP or domain name for your server or web authentication will not work as CCP app requires static callback address to send auth data.
+5. (Optional) Obtain static IP or domain name for your server or web authentication will not work as CCP app requires static callback address available from the internet to send auth data.
 6. Configure **settings.json** file
 7. Run ThunderED.exe
 
