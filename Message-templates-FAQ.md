@@ -42,7 +42,7 @@ Simple as ever! Just insert them inside the text argument body, for ex. "{victim
 
 **Conditional variables**
 
-All variables that starts with is are treated as conditional (Boolean) and can be used as simple condition to display different commands. For example lets take **{isLoss}** variable. We can write following string:
+All variables that starts with *is* are treated as conditional (Boolean) and can be used as simple condition to display different commands. For example lets take **{isLoss}** variable. We can write following string:
 `#if {isLoss} .WithColor(0xff0000)`
 This command will color our message frame in red ONLY when **{isLoss}** variable value will be TRUE meaning it is a loss KM. Next we can write another command with condition using the **!** symbol as logical NOT:
 `#if !{isLoss} .WithColor(0x00ff00)`
