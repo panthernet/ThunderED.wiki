@@ -95,9 +95,9 @@ Contains settings for liveKillFeed module. This module uses ZKill RedisQ to fetc
 * **authCheckIntervalMinutes** - time interval in minutes to run auth checks of existing users
 * **discordUrl** - Discord group invitation url
 * **webAuthListenIP** - (REQUIRED) text IP address which the bot will use to listen for authentication requests from internet.
-* **webAuthListenPort** - (REQUIRED IF OTHER THAN 80) numeric port value
-* **authUrl** - authentication URL which will be displayed to end users and is accessible from the internet
-* **callbackUrl** - (REQUIRED) callback url your bot will use to receive queries. Must be equal to the callback URL specified in CCP dev app. Generally will have the same address(or name) and port you've specified above unless you use port forwarding. The url must refer to a static IP or domain name accessible from the internet for CCP app to be able to transmit auth data.
+* **webAuthListenPort** - (REQUIRED) numeric port value
+* **webAuthExternalIP** - (REQUIRED) text IP address which is used to receive connections from the internet.
+* **webAuthExternalPort** - (REQUIRED) numeric port value for external IP
 * **ccpAppClientId** - (REQUIRED) text client ID from the CCP application
 * **ccpAppSecret** - (REQUIRED) text client code from the CCP application
 * **exemptDiscordRoles** - the list of Discord role names which will not be checked for authentication (admins etc.)
