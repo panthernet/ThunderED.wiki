@@ -48,7 +48,7 @@ Contains settings for radiusKillFeedModule module. This module uses ZKill RedisQ
   * **group1** - each group can have unique name which will be displayed in a message
     * **radius** - numeric value of number of jump around specified system. Leave 0 and specify radiusSystemId to limit feed by only one system.
     * **radiusChannel** - discord channel ID to post messages
-    * **radiusSystemId** - numeric radius central system ID. You should specify only one ID either system, constellation or region.
+    * **radiusSystemId** - numeric radius central system ID (even wormhole J system can be specified). You should specify only one of the following IDs: system, constellation or region.
     * **radiusConstellationId** - numeric constellation ID. Specifying this will feed KMs from entire constellation.
     * **radiusRegionId** - numeric region ID. Specifying this will feed KMs from entire region.
     * **minimumValue** - minimum ISK value to filter killmails
