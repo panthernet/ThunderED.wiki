@@ -38,7 +38,7 @@ Template processor is very simple and fragile so do not try to insert or skip so
 
 **How to handle variables**
 
-Simple as ever! Just inseret them inside the text argument body, for ex. "{victimName} is killed by {attackerName}".
+Simple as ever! Just insert them inside the text argument body, for ex. "{victimName} is killed by {attackerName}".
 
 **Conditional variables**
 
