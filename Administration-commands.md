@@ -1,6 +1,5 @@
 ## Console commands
 Type them right in the app console and press enter
-* getnurl - prints notifications auth url and exports it into logs/getnurl.txt file
 * flushn - flush processed notifications ID list from the database
 * flushcache - flush all cache from database
 * help - display help notes
