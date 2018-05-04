@@ -8,7 +8,7 @@ Here are some basic rules you must follow in order to start using templated mess
 2. Strip def. prefix from the file by renaming it into something like: **Template.killMailBig.txt**
 3. There are three KM message types available: general, big and radius kills. Each have their own default template file to examine.
 4. Lines started with // symbols are treated as comments and are ignored by processor.
-5. Each default template file contains a set of variable you can use in your template. All of them are presented at the beggining of the file in commented lines. All variables must be specified within curved brackets, for ex. **{shipID}**.
+5. Each default template file contains a set of variables you can use in your template. All of them are presented at the beggining of the file in commented lines. All variables must be specified within curved brackets, for ex. **{shipID}**.
 
 ### Syntax
 Template syntax is very similar to Discord C# embed message form up. Processing starts with the EmbedBuilder line. All the consequent lines must start with the . symbol followed by command. **def.Template.killMailGeneral.txt** file contains pretty much every possible commands you can have in your template. All of the commands can have one or several arguments.
