@@ -46,9 +46,11 @@ Contains general bot settings
 Contains settings for radiusKillFeedModule module. This module uses ZKill RedisQ to fetch live killmails as they're happening in EVE and filter it by specified radius around selected systems.
 * **groupsConfig** - can have several feeds (groups) defined
   * **group1** - each group can have unique name which will be displayed in a message
-    * **radius** - numeric value of number of jump around specified system
+    * **radius** - numeric value of number of jump around specified system. Leave 0 and specify radiusSystemId to limit feed by only one system.
     * **radiusChannel** - discord channel ID to post messages
-    * **radiusSystemId** - numeric radius central system ID
+    * **radiusSystemId** - numeric radius central system ID. You should specify only one ID either system, constellation or region.
+    * **radiusConstellationId** - numeric constellation ID. Specifying this will feed KMs from entire constellation.
+    * **radiusRegionId** - numeric region ID. Specifying this will feed KMs from entire region.
     * **minimumValue** - minimum ISK value to filter killmails
 
 
