@@ -8,4 +8,6 @@ There is nothing really difficult with ThunderED build & installation as long as
 5. (Optional) Obtain static IP or domain name for your server or web authentication will not work as CCP app requires static callback address to send auth data.
 6. Configure **settings.json** file
 7. Run ThunderED.exe
-8. PROFIT!!!
+
+
+Go to [How to get all required data for settings](https://github.com/panthernet/ThunderED/wiki/How-to-get-all-required-data-for-settings)
