@@ -128,7 +128,15 @@ Contains settings for liveKillFeed module. This module uses ZKill RedisQ to fetc
 * **filters** - the list of notifications to process. Each entry represents EVE official notification type name and channel value defining where to send the message. Only notification types listed in the default settings file are supported.
 
 ### "motd" section (NOT IMPLEMENTED)
-### "fleetup" section (NOT IMPLEMENTED)
+
+### "fleetup" section
+* **UserId** - FleetUp API key user ID
+* **APICode** - FleetUp API key code
+* **AppKey** - FleetUp application key
+* **GroupID** - FleetUp group ID
+* **channel** - numeric Discord channel ID
+* **announce_post** - announce newly posted opses in Discord channel
+* **announce** - list of numeric values representing reminders in minutes before the ops start
 
 ### "jabber" section - settings for jabber integration module
-
+???
