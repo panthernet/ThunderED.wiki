@@ -22,7 +22,7 @@ where
   * Select **Authentication & API Access** connection type
   * Select **esi-characters.read_chat_channels.v1: Allows reading a character's chat channels** and 
 **esi-characters.read_notifications.v1: Allows reading a character's pending contact notifications** permissions
-  * Enter callback url identical to the one in settings.json file
+  * Enter callback url identical to the external IP and Port in settings.json file like: http://127.0.0.1:3000/callback.php . Don't forget to strictly specify **callback.php** file endpoint.
 4. Copy **Client ID** and **Secret Key** from apps main page
 
 ## EVE IDs
