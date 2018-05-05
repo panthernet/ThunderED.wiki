@@ -6,8 +6,9 @@ You can compile .NET core source code to self-sufficient distributive for many d
 3. Copy results to your server
 4. Create Discord and CCP apps. ([Look here for a guide.](https://github.com/panthernet/ThunderED/wiki/How-to-get-all-required-data-for-settings))
 5. (Optional) Obtain static IP or domain name for your server or web authentication will not work as CCP app requires static callback address available from the internet to send auth data.
-6. Configure **settings.json** file
-7. Run ThunderED.exe
+6. Add discord bot to you group using this link: https://discordapp.com/oauth2/authorize?&client_id=YOUR_BOT_CLIENT_ID&scope=bot&permissions=0 . Where YOUR_BOT_CLIENT_ID is the Discord app client ID.
+7. Configure **settings.json** file
+8. Run ThunderED.exe
 
 
 Go to [How to get all required data for settings](https://github.com/panthernet/ThunderED/wiki/How-to-get-all-required-data-for-settings)
