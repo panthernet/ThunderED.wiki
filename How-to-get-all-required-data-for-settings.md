@@ -20,8 +20,8 @@ where
 2. Login with your account
 3. Add new application
   * Select **Authentication & API Access** connection type
-  * Select **esi-characters.read_chat_channels.v1: Allows reading a character's chat channels** and 
-**esi-characters.read_notifications.v1: Allows reading a character's pending contact notifications** permissions
+  * Select **esi-characters.read_chat_channels.v1: Allows reading a character's chat channels** , 
+**esi-characters.read_notifications.v1: Allows reading a character's pending contact notifications** and **esi-universe.read_structures.v1: Allows querying the location and type of structures that the character has docking access at** permissions
   * Enter callback url identical to the external IP and Port in settings.json file like: http://127.0.0.1:3000/callback.php . Don't forget to strictly specify **callback.php** file endpoint.
 4. Copy **Client ID** and **Secret Key** from apps main page
 
