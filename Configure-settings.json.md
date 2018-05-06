@@ -15,9 +15,11 @@ Contains general bot settings
 * **comForbiddenChannels** - the list of numeric channel IDs in which bot commands will be ignored
 * **language** - interface and message language. Supported values: "ru-ru" and "en-us". Note that console text and logs will always be in english.
 * **useEnglishESIOnly** - sprecifies if queries and results from ESI should be received only in english or using the **language** settings.
-* **moduleCharCorp** - enable char and corp query module (!char and !corp commands)
+
+* **moduleWebServer** - enable core web server, some modules depends on it. Disable if you don't use any web-related modules.
 * **moduleAuthCheck** - enable auth check module which checks all authenticated users and strips roles if user has left your corp or alliance.
 * **moduleAuthWeb** - enable web authentication module which allows specified corp or alle members to join your Discord group
+* **moduleCharCorp** - enable char and corp query module (!char and !corp commands)
 * **moduleReliableKillFeed** - enable reliable kills feed module based on ZKill API
 * **moduleLiveKillFeed** - enable live kills feed module based on ZKill RedisQ
 * **moduleRadiusKillFeed** - enable live radius kills feed around selected systems based on ZKill RedisQ
@@ -28,6 +30,7 @@ Contains general bot settings
 * **moduleMOTD** - (NOT IMPLEMENTED) enable channel MOTD module
 * **moduleNotificationFeed** - enable notifications feed module
 * **moduleStats** - enable !stat command module and auto-stats posting
+* **moduleTimers** - enable web-timers module
 
 * **zkillLiveFeedRedisqID** - optional ZKill RedisQ queue number to fetch kills from. Could be any text value but make sure it is not simple and is quite unique.
 * **timeFormat** - preferred time format
@@ -36,11 +39,30 @@ Contains general bot settings
 * **memoryUsageLimitMb** - memory usage limit in Mb. If app reaches that limit it will try to free some memory.
 * **logSeverity** - log all the app messages by specified severity and above (Values: Info, Error, Critical)
 * **logNewNotifications** - FALSE by default. Set to TRUE if you want to log all raw notifications data the bot will fetch. This is needed to catch notifications which the bot could not yet process. Send me acquired data to add notifications you will like to be processed by the bot.
+* **databaseProvider** - database provider. Default value is **sqlite**.
 
-### "statsModule" section
-* **autoDailyStatsChannel** - discord channel ID to post automated stats for specified corp or alliance upon each new day. Leave 0 to disable.
-* **autoDailyStatsDefaultCorp** - numeric corporation ID for auto daily stats
-* **autoDailyStatsDefaultAlliance** - numeric alliance ID for auto daily stats
+### "timersModule" section
+* **autoAddTimerForReinforceNotifications** - automatically add timer event upon receiving structure reinforce notification (if notifications feed module is enabled)
+* **authTimeoutInMinutes** - web session timeout in minutes
+* **announces** - list of numeric values representing the time in minutes to send timer reminder message to discord when specified amount of minutes is left before the timer ends
+* **announceChannel** - Discord channel ID for announce messages
+* **accessList** - list of entities which has view access to the timers page
+  * **group1** - group name
+    * **id** - numeric ID value of the entity
+    * **isAlliance** - is this an alliance or corporation ID
+    * **isCharacter** - is this a character ID. Has priority over **isAlliance** value
+* **editList** - list of entities which has edit access on the timers page
+  * **group1** - group name
+    * **id** - numeric ID value of the entity
+    * **isAlliance** - is this an alliance or corporation ID
+    * **isCharacter** - is this a character ID. Has priority over **isAlliance** value
+
+### "webServerModule" section
+Contains setings for the built-in web-server
+* **webListenIP** - (REQUIRED) text IP address which the bot will use to listen for authentication requests from internet
+* **webListenPort** - (REQUIRED) numeric port value
+* **webExternalIP** - (REQUIRED) text IP address which is used to receive connections from the internet
+* **webExternalPort** - (REQUIRED) numeric port value for external IP
 
 ### "radiusKillFeedModule" section
 Contains settings for radiusKillFeedModule module. This module uses ZKill RedisQ to fetch live killmails as they're happening in EVE and filter it by specified radius around selected systems.
@@ -98,10 +120,6 @@ Contains settings for liveKillFeed module. This module uses ZKill RedisQ to fetc
 ### "auth" section - settings for authWeb and authCheck modules
 * **authCheckIntervalMinutes** - time interval in minutes to run auth checks of existing users
 * **discordUrl** - Discord group invitation url
-* **webAuthListenIP** - (REQUIRED) text IP address which the bot will use to listen for authentication requests from internet.
-* **webAuthListenPort** - (REQUIRED) numeric port value
-* **webAuthExternalIP** - (REQUIRED) text IP address which is used to receive connections from the internet.
-* **webAuthExternalPort** - (REQUIRED) numeric port value for external IP
 * **ccpAppClientId** - (REQUIRED) text client ID from the CCP application
 * **ccpAppSecret** - (REQUIRED) text client code from the CCP application
 * **exemptDiscordRoles** - the list of Discord role names which will not be checked for authentication (admins etc.)
