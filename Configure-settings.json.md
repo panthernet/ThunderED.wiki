@@ -40,12 +40,15 @@ Contains general bot settings
 * **logSeverity** - log all the app messages by specified severity and above (Values: Info, Error, Critical)
 * **logNewNotifications** - FALSE by default. Set to TRUE if you want to log all raw notifications data the bot will fetch. This is needed to catch notifications which the bot could not yet process. Send me acquired data to add notifications you will like to be processed by the bot.
 * **databaseProvider** - database provider. Default value is **sqlite**.
+* **requestRetries** - number of web-request retries before treating it as failed
 
 ### "timersModule" section
 * **autoAddTimerForReinforceNotifications** - automatically add timer event upon receiving structure reinforce notification (if notifications feed module is enabled)
 * **authTimeoutInMinutes** - web session timeout in minutes
 * **announces** - list of numeric values representing the time in minutes to send timer reminder message to discord when specified amount of minutes is left before the timer ends
 * **announceChannel** - Discord channel ID for announce messages
+* **grantEditRolesToDiscordAdmins** - auto grant editor roles to Discord admins based on the config section **discordAdminRoles**. Users must be authenticated using the WebAuth module to save their roles into database.
+
 * **accessList** - list of entities which has view access to the timers page
   * **group1** - group name
     * **id** - numeric ID value of the entity
