@@ -134,8 +134,7 @@ Contains settings for liveKillFeed module. This module uses ZKill RedisQ to fetc
   * **group1** - groups must have UNIQUE names
     * **corpID** - numeric corporation ID. You can leave it 0 if you want o filter by entire alliance.
     * **allianceID** - numeric alliance ID. Checked ADDITIVELY after the corpID.
-    * **corpMemberRole** - exact Discord role name to assign on corpID match    
-    * **allianceMemberRole** - exact Discord role name to assign on allianceID match
+    * **memberRole** - exact Discord role name to assign
 
 # "resources" section
 * This section defines some web resource URLs which the bot will use
