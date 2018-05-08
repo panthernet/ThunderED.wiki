@@ -24,6 +24,8 @@ where
     * **esi-characters.read_chat_channels.v1: Allows reading a character's chat channels**
     * **esi-characters.read_notifications.v1: Allows reading a character's pending contact notifications**
     * **esi-universe.read_structures.v1: Allows querying the location and type of structures that the character has docking access at**
+    * **esi-mail.send_mail.v1**: Allows send e-mail on behalf of the character
+    * **esi-mail.read_mail.v1**: Allows read character e-mail
   * Enter callback url identical to the external IP and Port in settings.json file like: http://127.0.0.1:3000/callback.php . Don't forget to strictly specify **callback.php** file endpoint.
 4. Copy **Client ID** and **Secret Key** from apps main page
 
