@@ -31,6 +31,7 @@ Contains general bot settings
 * **moduleNotificationFeed** - enable notifications feed module
 * **moduleStats** - enable !stat command module and auto-stats posting
 * **moduleTimers** - enable web-timers module
+* **moduleMail** - enable Mail feed module
 
 * **zkillLiveFeedRedisqID** - optional ZKill RedisQ queue number to fetch kills from. Could be any text value but make sure it is not simple and is quite unique.
 * **timeFormat** - preferred time format
