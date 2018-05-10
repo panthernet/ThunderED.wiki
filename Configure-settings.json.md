@@ -42,6 +42,14 @@ Contains general bot settings
 * **databaseProvider** - database provider. Default value is **sqlite**.
 * **requestRetries** - number of web-request retries before treating it as failed
 
+### "mailModule" section
+* **checkIntervalInMinutes** - interval in minutes to check for new mail
+* **authGroups** - character groups allowed to auth as mail feeders
+  * **group1** - group name
+    * **id** - character ID
+    * **labels** - list of in game EVE mail label names which will be used to mark and fetch mails
+    * **channel** - numeric Discord channel ID to post mail feed
+
 ### "timersModule" section
 * **autoAddTimerForReinforceNotifications** - automatically add timer event upon receiving structure reinforce notification (if notifications feed module is enabled)
 * **authTimeoutInMinutes** - web session timeout in minutes
