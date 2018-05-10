@@ -44,6 +44,8 @@ Contains general bot settings
 * **requestRetries** - number of web-request retries before treating it as failed
 
 ### "mailModule" section
+This module allows authenticated characters to feed their in-game mail into the specified Discord channels. Mail will be filtered by specified labels which you can create and assign to you mails in-game.
+
 * **checkIntervalInMinutes** - interval in minutes to check for new mail
 * **authGroups** - character groups allowed to auth as mail feeders
   * **group1** - group name
@@ -52,6 +54,8 @@ Contains general bot settings
     * **channel** - numeric Discord channel ID to post mail feed
 
 ### "timersModule" section
+This module brings Timers web-page with the SSO auth and filterable read/edit access rights. You can use it to log and receive notifications about important upcoming timers.
+
 * **autoAddTimerForReinforceNotifications** - automatically add timer event upon receiving structure reinforce notification (if notifications feed module is enabled)
 * **authTimeoutInMinutes** - web session timeout in minutes
 * **announces** - list of numeric values representing the time in minutes to send timer reminder message to discord when specified amount of minutes is left before the timer ends
@@ -71,6 +75,7 @@ Contains general bot settings
 
 ### "webServerModule" section
 Contains setings for the built-in web-server
+
 * **webListenIP** - (REQUIRED) text IP address which the bot will use to listen for authentication requests from internet
 * **webListenPort** - (REQUIRED) numeric port value
 * **webExternalIP** - (REQUIRED) text IP address which is used to receive connections from the internet
@@ -78,6 +83,7 @@ Contains setings for the built-in web-server
 
 ### "radiusKillFeedModule" section
 Contains settings for radiusKillFeedModule module. This module uses ZKill RedisQ to fetch live killmails as they're happening in EVE and filter it by specified radius around selected systems.
+
 * **enableCache** - enable or disable caching. If you're getting many global KMs it might be better to disable it to free database from large chunks of one time data.
 * **groupsConfig** - can have several feeds (groups) defined
   * **group1** - each group can have unique name which will be displayed in a message
@@ -105,7 +111,9 @@ Contains settings for realiableKillFeed module. This module uses ZKill API to fe
     * **bigKillValue** - minimum KM ISK value to be considered as BIG for this group
     * **bigKillChannel** - post BIG KMs to separate channel. Numeric channel ID value. 0 to off.
 
-### "statsModule" section - settings for stats module
+### "statsModule" section
+This module adds !stat command to Discord channels and ability to auto display daily stats for selected entity.
+
 * **autoDailyStatsChannel** - numeric discord channel ID for auto posting daily stats upon new day. Leave 0 to disable.
 * **autoDailyStatsDefaultCorp** - [REQUIRED or set alliance] autoDailyStat default numeric corporation ID to display stats for
 * **autoDailyStatsDefaultAlliace** - [REQUIRED or set corp] autoDailyStat default numeric alliance ID to display stats for
@@ -130,6 +138,8 @@ Contains settings for liveKillFeed module. This module uses ZKill RedisQ to fetc
     * **bigKillSendToGeneralToo** - also post big kills to the channel specified in **discordChannel** setting
 
 ### "auth" section - settings for authWeb and authCheck modules
+This section contains settings for authentication process of *moduleAuthWeb* and *moduleAuthCheck* modules. 
+
 * **authCheckIntervalMinutes** - time interval in minutes to run auth checks of existing users
 * **discordUrl** - Discord group invitation url
 * **ccpAppClientId** - (REQUIRED) text client ID from the CCP application
@@ -149,6 +159,8 @@ Contains settings for liveKillFeed module. This module uses ZKill RedisQ to fetc
 * This section defines some web resource URLs which the bot will use
 
 ### "notifications" section - settings for notifications module
+This module will feed authenticated character notifications into the specified Discord channels.Notifications could be filtered by type.
+
 * **checkIntervalInMinutes** - time interval in minutes to run new notifications check. Due to natural delay in notifications on CCP side it is not wise to set it lower than 2 minutes.
 * **keys** - the list of character keys which will be authorized to share their notifications
   * **key1** - key names must be UNIQUE
@@ -159,6 +171,8 @@ Contains settings for liveKillFeed module. This module uses ZKill RedisQ to fetc
 ### "motd" section (NOT IMPLEMENTED)
 
 ### "fleetup" section
+This module feeds FleetUp ops notifications into the specified channel.
+
 * **UserId** - FleetUp API key user ID
 * **APICode** - FleetUp API key code
 * **AppKey** - FleetUp application key
