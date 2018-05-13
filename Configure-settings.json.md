@@ -51,6 +51,7 @@ This module allows authenticated characters to feed their in-game mail into the 
   * **group1** - group name
     * **id** - character ID
     * **labels** - list of in game EVE mail label names which will be used to mark and fetch mails
+    * **senders** - list of 'FROM' character IDs to filter incoming mail
     * **channel** - numeric Discord channel ID to post mail feed
 
 ### "timersModule" section
