@@ -14,6 +14,8 @@ where
   * 415097131124160779 - your guild ID
   * 415097964180847113 - your current channel ID
 
+Switch between your channels to get their IDs from URL.
+
 ## CCP IDs
 ### Developer Application
 1. Go to [CCP website](https://developers.eveonline.com/applications)
