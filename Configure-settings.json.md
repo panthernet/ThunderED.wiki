@@ -32,6 +32,8 @@ Contains general bot settings
 * **moduleStats** - enable !stat command module and auto-stats posting
 * **moduleTimers** - enable web-timers module
 * **moduleMail** - enable Mail feed module
+* **moduleIRC** - enable IRC relay module
+* **moduleTelegram** - enable Telegram relay module
 
 * **zkillLiveFeedRedisqID** - optional ZKill RedisQ queue number to fetch kills from. Could be any text value but make sure it is not simple and is quite unique.
 * **timeFormat** - preferred time format
@@ -52,6 +54,7 @@ This module allows authenticated characters to feed their in-game mail into the 
     * **id** - character ID
     * **labels** - list of in game EVE mail label names which will be used to mark and fetch mails
     * **senders** - list of 'FROM' character IDs to filter incoming mail
+    * **includePrivateMail** - include private mail to this feed
     * **channel** - numeric Discord channel ID to post mail feed
 
 ### "timersModule" section
@@ -181,6 +184,45 @@ This module feeds FleetUp ops notifications into the specified channel.
 * **channel** - numeric Discord channel ID
 * **announce_post** - announce newly posted opses in Discord channel
 * **announce** - list of numeric values representing reminders in minutes before the ops start
+
+### "moduleIRC" section
+This module relays messages between IRC and Discord channels
+* **Server** - [REQUIRED] IRC server address
+* **Port** - [REQUIRED] IRC server port
+* **UseSSL** - use SSL connection
+* **Password** - IRC user password
+* **Nickname** - IRC nickname
+* **Nickname2** - secondary IRC nickname in case the first one is in use
+* **Username** - IRC username
+* **Realname** - IRC real name
+* **Invisible** - IRC visibility setting
+* **AutoReconnect** - auto reconnect to IRC server on connection loss
+* **AutoReconnectDelay** - delay in milliseconds
+* **AutoRejoinOnKick** - auto rejoin channels on kick
+* **QuitReason** - message to display on channel quit
+* **RelayChannels** - groups of settings for message relay
+  * **irc** - IRC channel name string prefixed with #
+  * **discord** - Discord numeric channel ID
+  * **discordFilters** - Discord messages that contain these strings will be filtered from relay
+  * **discordFiltersStartsWith** - Discord messages that start with these strings will be filtered from relay
+  * **ircFilters** - IRC messages that contain these strings will be filtered from relay
+  * **ircFiltersStartsWith** - IRC messages that start with these strings will be filtered from relay
+  * **relayFromDiscordBotOnly** - relay only ThunderED bot messages from specified Discord channel
+  * **ircUsers** - relay messages only from specified IRC usernames
+
+
+### "moduleTelegram" section
+This module relays messages between Telegram and Discord channels
+* **token** - Telegram bot token string
+* **RelayChannels** - groups of settings for message relay
+  * **telegram** - Telegram channel numeric ID
+  * **discord** - Discord numeric channel ID
+  * **discordFilters** - Discord messages that contain these strings will be filtered from relay
+  * **discordFiltersStartsWith** - Discord messages that start with these strings will be filtered from relay
+  * **telegramFilters** - Telegram messages that contain these strings will be filtered from relay
+  * **telegramFiltersStartsWith** - Telegram messages that start with these strings will be filtered from relay
+  * **relayFromDiscordBotOnly** - relay only ThunderED bot messages from specified Discord channel
+  * **telegramUsers** - relay messages only from specified Telegram users. First check for Telegram @username then by First Name + Second Name.
 
 ### "jabber" section - settings for jabber integration module
 ???
