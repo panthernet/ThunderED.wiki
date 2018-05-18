@@ -10,3 +10,4 @@
 * [Mail setup](https://github.com/panthernet/ThunderED/wiki/Mail-Setup)
 * [Message templates FAQ](https://github.com/panthernet/ThunderED/wiki/Message-templates-FAQ)
 * [Administration commands](https://github.com/panthernet/ThunderED/wiki/Administration-commands)
+* [EVE Chat Relay to Discord channels](https://github.com/panthernet/ThunderED/wiki/EVE-Chat-Relay-to-Discord-channels)
