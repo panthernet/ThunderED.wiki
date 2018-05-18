@@ -1,3 +1,5 @@
+### Updated against bot version 1.1.2
+
 Okay the most difficult part of the setup is correct settings configuration. Here is the breakdown of all the settings with the REQUIRED mark meaning the setting must be filled with correct value before you start the bot or corresponding module.
 
 [Check this page](https://github.com/panthernet/ThunderED/wiki/How-to-get-all-required-data-for-settings) to find out how to obtain all required IDs.
