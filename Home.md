@@ -12,4 +12,4 @@
 * [Administration commands](https://github.com/panthernet/ThunderED/wiki/Administration-commands)
 * [EVE Chat Relay to Discord channels](https://github.com/panthernet/ThunderED/wiki/EVE-Chat-Relay-to-Discord-channels)
 
-* [Trouibleshooting](https://github.com/panthernet/ThunderED/wiki/Troubleshooting)
+* [Troubleshooting](https://github.com/panthernet/ThunderED/wiki/Troubleshooting)
