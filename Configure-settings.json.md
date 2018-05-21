@@ -164,15 +164,21 @@ This section contains settings for authentication process of *moduleAuthWeb* and
 # "resources" section
 * This section defines some web resource URLs which the bot will use
 
-### "notifications" section - settings for notifications module
-This module will feed authenticated character notifications into the specified Discord channels.Notifications could be filtered by type.
+### "notificationFeedModule" section - settings for notifications module
+This module will feed authenticated character notifications into the specified Discord channels. Notifications could be filtered by type and redirected to different channels.
 
 * **checkIntervalInMinutes** - time interval in minutes to run new notifications check. Due to natural delay in notifications on CCP side it is not wise to set it lower than 2 minutes.
-* **keys** - the list of character keys which will be authorized to share their notifications
-  * **key1** - key names must be UNIQUE
+* **groups** - the list of character keys which will be authorized to share their notifications
+  * **groupName1** - group names must be UNIQUE. Database check depends on this name, please set only once for better experience.
     * **characterID** - text character ID 
-    * **overrideChannel** - numeric channel ID. if specified then all notification messages will go into this Discord channel
-* **filters** - the list of notifications to process. Each entry represents EVE official notification type name and channel value defining where to send the message. Only notification types listed in the default settings file are supported.
+    * **defaultDiscordChannelID** - numeric default Discord channel ID. All notifications filters will use this channel to send messages by default.
+    * **filters** - the list of filters to sort incloming notifications.
+      * **filter1** - UNIQUE filter name. Database check depends on this name, please set only once for better experience.
+        * **notifications** - list of text notification types this filter has access to
+        * **channelID** - numeric Discord channel ID to redirect messages. Leave 0 to use group default channel.
+        * **mentions** - list of numeric EVE CHARACTER IDs to mention them in the message. Characters must be authed on the server for this to work thus allowing to get their Discord IDs. Leave empty to use **@everyone** mention.
+
+ Each entry represents EVE official notification type name and channel value defining where to send the message. Only notification types listed in the default settings file are supported.
 
 ### "motd" section (NOT IMPLEMENTED)
 
