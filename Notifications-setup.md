@@ -1,6 +1,6 @@
 Notifications utilize the ESI API which require user responsible for feeding to authenticate in a special manner at least once before being able to supply notifications data. In order to setup notifications feed please follow this guide.
 
-1. Setup **notifications** section in **settings.json** file and fill **notifications.keys** section with the character IDs that will be authorized to feed notifications.
+1. Setup **notifications** section in **settings.json** file. Read settings Wiki to know what to enter in each field.
 2. Enable at least these modules in **config** section: 
 * "moduleWebServer": true
 * "moduleNotificationFeed": true
