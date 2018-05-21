@@ -176,7 +176,8 @@ This module will feed authenticated character notifications into the specified D
       * **filter1** - UNIQUE filter name. Database check depends on this name, please set only once for better experience.
         * **notifications** - list of text notification types this filter has access to
         * **channelID** - numeric Discord channel ID to redirect messages. Leave 0 to use group default channel.
-        * **mentions** - list of numeric EVE CHARACTER IDs to mention them in the message. Characters must be authed on the server for this to work thus allowing to get their Discord IDs. Leave empty to use **@everyone** mention.
+        * **charMentions** - list of numeric EVE CHARACTER IDs to mention them in the message. Characters must be authed on the server for this to work thus allowing to get their Discord IDs. Leave empty to use **@everyone** mention.
+        * **roleMentions** - list of Discord role names to mention. Role must be configured in Discord to be mentionable.
 
  Each entry represents EVE official notification type name and channel value defining where to send the message. Only notification types listed in the default settings file are supported.
 
