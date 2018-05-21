@@ -161,7 +161,7 @@ This section contains settings for authentication process of *moduleAuthWeb* and
     * **allianceID** - numeric alliance ID. Checked ADDITIVELY after the corpID.
     * **memberRole** - exact Discord role name to assign
 
-# "resources" section
+### "resources" section
 * This section defines some web resource URLs which the bot will use
 
 ### "notificationFeedModule" section - settings for notifications module
