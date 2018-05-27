@@ -36,6 +36,8 @@ Contains general bot settings
 * **moduleMail** - enable Mail feed module
 * **moduleIRC** - enable IRC relay module
 * **moduleTelegram** - enable Telegram relay module
+* **moduleChatRelay** - enable EVE chat relay module
+* **moduleIncursionNotify** - enable incursion notifications module
 
 * **zkillLiveFeedRedisqID** - optional ZKill RedisQ queue number to fetch kills from. Could be any text value but make sure it is not simple and is quite unique.
 * **timeFormat** - preferred time format
@@ -233,5 +235,18 @@ This module relays messages between Telegram and Discord channels
   * **relayFromDiscordBotOnly** - relay only ThunderED bot messages from specified Discord channel
   * **telegramUsers** - relay messages only from specified Telegram users. First check for Telegram @username then by First Name + Second Name.
 
-### "jabber" section - settings for jabber integration module
-???
+### "chatRelayModule" section
+This module receives chat messages from auxillary **TH_ChatRelay** application and posts them in a Discord channel.
+
+* **RelayChannels** - list of channels to relay
+  * **eveChannelName** - name of the EVE channel
+  * **discordChannelId** - numeric Discord channel ID
+  * **code** - unique string code to identify this relay block. You have to specify this code in TH_ChatRelay app settings too.
+
+### "incursionNotificationModule" section
+This module posts notifications about incursions right after the TQ downtime. Region and Const filters are additive.
+
+* **DiscordChannelId** - numeric Discord channel ID
+* **Regions** - list of numeric region IDs to filter incursions
+* **Constellations** - list of numeric constellation IDs to filter incursions
+* **ReportIncursionStatusAfterDT** - set to **True** if you want bot to post status update about existing incursions. Set to **False** to report only new incursions.
