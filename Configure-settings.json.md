@@ -13,7 +13,6 @@ Contains general bot settings
 * **botDiscordCommandPrefix** - (REQUIRED) single symbol which will represent bot command
 * **discordGuildId** - (REQUIRED) ID of your Discord group (guild)
 * **discordAdminRoles** - (REQUIRED) at least one role name from Discord with admin privilegies
-* **discordGeneralChannel** - (REQUIRED) ID of the general Discord channel in your group
 * **comForbiddenChannels** - the list of numeric channel IDs in which bot commands will be ignored
 * **language** - interface and message language. Supported values: "ru-ru" and "en-us". Note that console text and logs will always be in english.
 * **useEnglishESIOnly** - sprecifies if queries and results from ESI should be received only in english or using the **language** settings.
@@ -84,6 +83,9 @@ This module brings Timers web-page with the SSO auth and filterable read/edit ac
 ### "webServerModule" section
 Contains setings for the built-in web-server
 
+* **discordUrl** - Discord group invitation url
+* **ccpAppClientId** - (REQUIRED) text client ID from the CCP application
+* **ccpAppSecret** - (REQUIRED) text client code from the CCP application
 * **webListenIP** - (REQUIRED) text IP address which the bot will use to listen for authentication requests from internet
 * **webListenPort** - (REQUIRED) numeric port value
 * **webExternalIP** - (REQUIRED) text IP address which is used to receive connections from the internet
@@ -126,13 +128,12 @@ This module adds !stat command to Discord channels and ability to auto display d
 * **autoDailyStatsDefaultCorp** - [REQUIRED or set alliance] autoDailyStat default numeric corporation ID to display stats for
 * **autoDailyStatsDefaultAlliace** - [REQUIRED or set corp] autoDailyStat default numeric alliance ID to display stats for
 
-### "liveKillFeed" section
+### "liveKillFeedModule" section
 Contains settings for liveKillFeed module. This module uses ZKill RedisQ to fetch live killmails as they're happening in EVE. If you want reliable KM feed only for your corp or ally please use reliableKillFeed module.
 
 * **enableCache** - enable or disable caching. If you're getting many global KMs it might be better to disable it to free database from large chunks of one time data.
 * **bigKill** - numeric value in ISK to consider the kill to be BIG enough
 * **bigKillChannel** - numeric channel ID to post all GLOBAL big kills in EVE, 0 to skip
-* **losses** - process losses
 * **groupsConfig** - groups for KM filtering
   * **group1** - each group name should be UNIQUE
     * **name** - this name will be posted along the KM
@@ -145,13 +146,10 @@ Contains settings for liveKillFeed module. This module uses ZKill RedisQ to fetc
     * **bigKillChannel** - post BIG KMs to separate channel. Numeric channel ID value.
     * **bigKillSendToGeneralToo** - also post big kills to the channel specified in **discordChannel** setting
 
-### "auth" section - settings for authWeb and authCheck modules
+### "WebAuthModule" section - settings for authWeb and authCheck modules
 This section contains settings for authentication process of *moduleAuthWeb* and *moduleAuthCheck* modules. 
 
-* **authCheckIntervalMinutes** - time interval in minutes to run auth checks of existing users
-* **discordUrl** - Discord group invitation url
-* **ccpAppClientId** - (REQUIRED) text client ID from the CCP application
-* **ccpAppSecret** - (REQUIRED) text client code from the CCP application
+* **authCheckIntervalMinutes** - numeric time interval in minutes to run auth checks of existing users
 * **exemptDiscordRoles** - the list of Discord role names which will not be checked for authentication (admins etc.)
 * **authReportChannel** - numeric ID of the channel to report bot auth actions. Preferably for admins only. Leave 0 to disable.
 * **comAuthChannels** - (REQUIRED) the list of channels where !auth command is allowed
@@ -183,9 +181,7 @@ This module will feed authenticated character notifications into the specified D
 
  Each entry represents EVE official notification type name and channel value defining where to send the message. Only notification types listed in the default settings file are supported.
 
-### "motd" section (NOT IMPLEMENTED)
-
-### "fleetup" section
+### "fleetupModule" section
 This module feeds FleetUp ops notifications into the specified channel.
 
 * **UserId** - FleetUp API key user ID
@@ -196,7 +192,7 @@ This module feeds FleetUp ops notifications into the specified channel.
 * **announce_post** - announce newly posted opses in Discord channel
 * **announce** - list of numeric values representing reminders in minutes before the ops start
 
-### "moduleIRC" section
+### "ircModule" section
 This module relays messages between IRC and Discord channels
 * **Server** - [REQUIRED] IRC server address
 * **Port** - [REQUIRED] IRC server port
@@ -222,7 +218,7 @@ This module relays messages between IRC and Discord channels
   * **ircUsers** - relay messages only from specified IRC usernames
 
 
-### "moduleTelegram" section
+### "telegramModule" section
 This module relays messages between Telegram and Discord channels
 * **token** - Telegram bot token string
 * **RelayChannels** - groups of settings for message relay
