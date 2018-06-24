@@ -86,7 +86,7 @@ Contains setings for the built-in web-server
 * **discordUrl** - Discord group invitation url
 * **ccpAppClientId** - (REQUIRED) text client ID from the CCP application
 * **ccpAppSecret** - (REQUIRED) text client code from the CCP application
-* **webListenIP** - (REQUIRED) text IP address which the bot will use to listen for authentication requests from internet
+* **webListenIP** - (REQUIRED) text IP address which the bot will use to listen for connections. If the machine the bot running on have direct access to the internet then it should be equal to **webExternalIP** overwise it is the intrAnet address of your machine
 * **webListenPort** - (REQUIRED) numeric port value
 * **webExternalIP** - (REQUIRED) text IP address which is used to receive connections from the internet
 * **webExternalPort** - (REQUIRED) numeric port value for external IP
