@@ -14,8 +14,8 @@ Contains general bot settings
 * **discordGuildId** - (REQUIRED) ID of your Discord group (guild)
 * **discordAdminRoles** - (REQUIRED) at least one role name from Discord with admin privilegies
 * **comForbiddenChannels** - the list of numeric channel IDs in which bot commands will be ignored
-* **language** - interface and message language. Supported values: "ru-ru" and "en-us". Note that console text and logs will always be in english.
-* **useEnglishESIOnly** - sprecifies if queries and results from ESI should be received only in english or using the **language** settings.
+* **language** - interface and message language. Supported values: "ru-ru" and "en-us". Note that console text and logs will always be in english. You can add your own translation files un Languages directory.
+* **useEnglishESIOnly** - specifies if queries and results from ESI should be received only in english or using the **language** settings.
 
 * **moduleWebServer** - enable core web server, some modules depends on it. Disable if you don't use any web-related modules.
 * **moduleAuthCheck** - enable auth check module which checks all authenticated users and strips roles if user has left your corp or alliance.
@@ -38,8 +38,9 @@ Contains general bot settings
 * **moduleChatRelay** - enable EVE chat relay module
 * **moduleIncursionNotify** - enable incursion notifications module
 
-* **zkillLiveFeedRedisqID** - optional ZKill RedisQ queue number to fetch kills from. Could be any text value but make sure it is not simple and is quite unique.
+* **zkillLiveFeedRedisqID** - optional ZKill RedisQ queue name to fetch kills from. Could be any text value but make sure it is not simple and is quite unique.
 * **timeFormat** - preferred time format
+* **shortTimeFormat** - preferred short time format
 * **welcomeMessage** - display welcome message with authentication offer to all new users joining your Discord group hallway
 * **cachePurgeInterval** - time interval in minutes to purge all outdated cache
 * **memoryUsageLimitMb** - memory usage limit in Mb. If app reaches that limit it will try to free some memory.
@@ -47,6 +48,7 @@ Contains general bot settings
 * **logNewNotifications** - FALSE by default. Set to TRUE if you want to log all raw notifications data the bot will fetch. This is needed to catch notifications which the bot could not yet process. Send me acquired data to add notifications you will like to be processed by the bot.
 * **databaseProvider** - database provider. Default value is **sqlite**.
 * **requestRetries** - number of web-request retries before treating it as failed
+* **DatabaseFile** - the path to a database file. Default value is **edb.db**
 
 ### "mailModule" section
 This module allows authenticated characters to feed their in-game mail into the specified Discord channels. Mail will be filtered by specified labels which you can create and assign to you mails in-game.
@@ -74,11 +76,13 @@ This module brings Timers web-page with the SSO auth and filterable read/edit ac
     * **id** - numeric ID value of the entity
     * **isAlliance** - is this an alliance or corporation ID
     * **isCharacter** - is this a character ID. Has priority over **isAlliance** value
+    * **IsCorporation** - is this a corporation ID
 * **editList** - list of entities which has edit access on the timers page
   * **group1** - group name
     * **id** - numeric ID value of the entity
     * **isAlliance** - is this an alliance or corporation ID
     * **isCharacter** - is this a character ID. Has priority over **isAlliance** value
+    * **IsCorporation** - is this a corporation ID
 
 ### "webServerModule" section
 Contains setings for the built-in web-server
@@ -86,9 +90,9 @@ Contains setings for the built-in web-server
 * **discordUrl** - Discord group invitation url
 * **ccpAppClientId** - (REQUIRED) text client ID from the CCP application
 * **ccpAppSecret** - (REQUIRED) text client code from the CCP application
-* **webListenIP** - (REQUIRED) text IP address which the bot will use to listen for connections. If the machine the bot running on have direct access to the internet then it should be equal to **webExternalIP** overwise it is the intrAnet address of your machine
+* **webListenIP** - (REQUIRED) text IP address or domain name which the bot will use to listen for connections. If the machine the bot running on have direct access to the internet then it should be equal to **webExternalIP** overwise it is the intrAnet address of your machine
 * **webListenPort** - (REQUIRED) numeric port value
-* **webExternalIP** - (REQUIRED) text IP address which is used to receive connections from the internet
+* **webExternalIP** - (REQUIRED) text IP address or domain name which is used to receive connections from the internet
 * **webExternalPort** - (REQUIRED) numeric port value for external IP
 
 ### "radiusKillFeedModule" section
