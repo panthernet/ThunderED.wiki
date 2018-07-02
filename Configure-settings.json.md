@@ -176,6 +176,7 @@ This module will feed authenticated character notifications into the specified D
   * **groupName1** - group names must be UNIQUE. Database check depends on this name, please set only once for better experience.
     * **characterID** - text character ID 
     * **defaultDiscordChannelID** - numeric default Discord channel ID. All notifications filters will use this channel to send messages by default.
+    * **fetchLastNotifDays** - numeric number of days to fetch old notifications for newly registered feeder. 0 by default meaning no old notifications will be feeded.
     * **filters** - the list of filters to sort incloming notifications.
       * **filter1** - UNIQUE filter name. Database check depends on this name, please set only once for better experience.
         * **notifications** - list of text notification types this filter has access to
