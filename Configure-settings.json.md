@@ -1,4 +1,4 @@
-### Updated according to bot version 1.1.5
+### Updated according to bot version 1.1.6
 
 Okay the most difficult part of the setup is correct settings configuration. Here is the breakdown of all the settings with the REQUIRED mark meaning the setting must be filled with correct value before you start the bot or corresponding module.
 
