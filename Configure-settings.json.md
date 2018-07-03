@@ -14,7 +14,7 @@ Contains general bot settings
 * **discordGuildId** - (REQUIRED) ID of your Discord group (guild)
 * **discordAdminRoles** - (REQUIRED) at least one role name from Discord with admin privilegies
 * **comForbiddenChannels** - the list of numeric channel IDs in which bot commands will be ignored
-* **language** - interface and message language. Supported values: "ru-ru" and "en-us". Note that console text and logs will always be in english. You can add your own translation files un Languages directory.
+* **language** - interface and message language. Supported values: "ru-ru" and "en-us". Note that console text and logs will always be in english. You can add your own translation files in Languages directory.
 * **useEnglishESIOnly** - specifies if queries and results from ESI should be received only in english or using the **language** settings.
 
 * **moduleWebServer** - enable core web server, some modules depends on it. Disable if you don't use any web-related modules.
@@ -145,7 +145,7 @@ Contains settings for liveKillFeed module. This module uses ZKill RedisQ to fetc
     * **corpID** - (REQUIRED or use allianceID) numeric corporation ID. Specify to fetch all KMs for this corporation. Mutually exclusive with allianceID.
     * **allianceID** - (REQUIRED or use corpID) numeric alliance ID. Specify to fetch all KMs for this alliance. Mutually exclusive with corpID.
     * **minimumValue** - minimum KM ISK value
-    * **minimumLossValue** - minimum loss KM ISK value
+    * **minimumLossValue** - minimum loss KM ISK value. Set to very high value to disable losses.
     * **bigKillValue** - minimum KM ISK value to be considered as BIG for this group
     * **bigKillChannel** - post BIG KMs to separate channel. Numeric channel ID value.
     * **bigKillSendToGeneralToo** - also post big kills to the channel specified in **discordChannel** setting
@@ -161,9 +161,9 @@ This section contains settings for authentication process of *moduleAuthWeb* and
 * **enforceCharName** - automatically assign character names to users (setup Discord group to disallow name change also)
 * **authGroups** - the list of groups to filter auth requests
   * **group1** - groups must have UNIQUE names
-    * **corpID** - numeric corporation ID. You can leave it 0 if you want o filter by entire alliance.
+    * **corpID** - numeric corporation ID. You can leave it 0 if you want to filter by entire alliance.
     * **allianceID** - numeric alliance ID. Checked ADDITIVELY after the corpID.
-    * **memberRole** - exact Discord role name to assign
+    * **memberRoles** - the list of exact Discord role names to assign
 
 ### "resources" section
 * This section defines some web resource URLs which the bot will use
@@ -174,15 +174,16 @@ This module will feed authenticated character notifications into the specified D
 * **checkIntervalInMinutes** - time interval in minutes to run new notifications check. Due to natural delay in notifications on CCP side it is not wise to set it lower than 2 minutes.
 * **groups** - the list of character keys which will be authorized to share their notifications
   * **groupName1** - group names must be UNIQUE. Database check depends on this name, please set only once for better experience.
-    * **characterID** - text character ID 
+    * **characterID** - numeric EVE character ID 
     * **defaultDiscordChannelID** - numeric default Discord channel ID. All notifications filters will use this channel to send messages by default.
     * **fetchLastNotifDays** - numeric number of days to fetch old notifications for newly registered feeder. 0 by default meaning no old notifications will be feeded.
-    * **filters** - the list of filters to sort incloming notifications.
+    * **filters** - the list of filters to sort incoming notifications.
       * **filter1** - UNIQUE filter name. Database check depends on this name, please set only once for better experience.
-        * **notifications** - list of text notification types this filter has access to
+        * **DefaultMention** - default Discord mention command to use for this group
         * **channelID** - numeric Discord channel ID to redirect messages. Leave 0 to use group default channel.
         * **charMentions** - list of numeric EVE CHARACTER IDs to mention them in the message. Characters must be authed on the server for this to work thus allowing to get their Discord IDs. Leave empty to use **@everyone** mention.
         * **roleMentions** - list of Discord role names to mention. Role must be configured in Discord to be mentionable.
+        * **notifications** - list of text notification types this filter has access to
 
  Each entry represents EVE official notification type name and channel value defining where to send the message. Only notification types listed in the default settings file are supported.
 
@@ -212,6 +213,7 @@ This module relays messages between IRC and Discord channels
 * **AutoReconnectDelay** - delay in milliseconds
 * **AutoRejoinOnKick** - auto rejoin channels on kick
 * **QuitReason** - message to display on channel quit
+* **ConnectCommands** - the list of IRC commands to perform upon successful chat login
 * **RelayChannels** - groups of settings for message relay
   * **irc** - IRC channel name string prefixed with #
   * **discord** - Discord numeric channel ID
@@ -228,7 +230,7 @@ This module relays messages between Telegram and Discord channels
 * **token** - Telegram bot token string
 * **RelayChannels** - groups of settings for message relay
   * **telegram** - Telegram channel numeric ID
-  * **discord** - Discord numeric channel ID
+  * **discord** - Discord channel numeric ID
   * **discordFilters** - Discord messages that contain these strings will be filtered from relay
   * **discordFiltersStartsWith** - Discord messages that start with these strings will be filtered from relay
   * **telegramFilters** - Telegram messages that contain these strings will be filtered from relay
@@ -242,7 +244,7 @@ This module receives chat messages from auxillary **TH_ChatRelay** application a
 * **RelayChannels** - list of channels to relay
   * **eveChannelName** - name of the EVE channel
   * **discordChannelId** - numeric Discord channel ID
-  * **code** - unique string code to identify this relay block. You have to specify this code in TH_ChatRelay app settings too.
+  * **code** - unique string code to identify this relay block. You have to specify this code in TED_ChatRelay app settings too.
 
 ### "incursionNotificationModule" section
 This module posts notifications about incursions right after the TQ downtime. Region and Const filters are additive.
