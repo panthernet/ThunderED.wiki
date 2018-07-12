@@ -253,3 +253,16 @@ This module posts notifications about incursions right after the TQ downtime. Re
 * **Regions** - list of numeric region IDs to filter incursions
 * **Constellations** - list of numeric constellation IDs to filter incursions
 * **ReportIncursionStatusAfterDT** - set to **True** if you want bot to post status update about existing incursions. Set to **False** to report only new incursions.
+
+### "nullsecCampaignModule" section
+This module posts notifications about nullsec sovereignty campaigns in selected regions or constellations.
+* **CheckIntervalInMinutes** - numeric interval in minutes to check for campaigns
+* **Groups**
+  * **groupName1**
+    * **Regions** - list numeric EVE region IDs
+    * **Constellations** - list of numeric EVE region IDs (additive to Regions)
+    * **Announces** - list of numeric intervals im minutes for campaign notification announcement
+    * **Mentions** - list of text Discord mentions to use for this group notifications
+    * **DefaultMention** - default Discord mention to use
+    * **ReportNewCampaign** - send notification message upon finding new campaign
+    * **DiscordChannelId** - Discord numeric channel ID to post notifications
