@@ -27,7 +27,7 @@ The configuration file setup can be tricky. Go to [How to get all required data 
   * Go to your bot folder: `cd ThunderED/ThunderED/`
   * Create settingsfile from default: `cp settings.def.json settings.json`
   * Edit settings: `nano settings.json`
-  * Build from source code: `docker build -t thundered`
+  * Build from source code: `docker build -t thundered .`
 3. Run the bot in the mode you like:
   * In the background: `docker run -d -p 8000:8000 thundered`
   * Debug: `docker run -p 8000:8000 thundered`
