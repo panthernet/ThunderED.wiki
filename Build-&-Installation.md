@@ -23,7 +23,7 @@ The configuration file setup can be tricky. Go to [How to get all required data 
 * Make docker-compose executable: `chmod +x /usr/local/bin/docker-compose`
 2. Get source code and prepare the package using the following commands as an example:
   * Download source code from Git: `git clone https://github.com/panthernet/ThunderED`
-  * Go to your bot folder: `cd ThunderED/ThunderED/`
+  * Go to your bot folder: `cd ThunderED`
   * Create settingsfile from default: `cp settings.def.json settings.json`
   * Edit settings: `nano settings.json`
   * Build from source code: `docker build -t thundered .`
