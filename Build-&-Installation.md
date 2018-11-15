@@ -4,7 +4,6 @@ The configuration file setup can be tricky. Go to [How to get all required data 
 
 ### Preparations
 * Create Discord bot and CCP app. ([Look here for a guide.](https://github.com/panthernet/ThunderED/wiki/How-to-get-all-required-data-for-settings))
-* Add Discord bot to you group using this link: https://discordapp.com/oauth2/authorize?&client_id=YOUR_BOT_CLIENT_ID&scope=bot&permissions=0 . Where YOUR_BOT_CLIENT_ID is the Discord app client ID.
 
 ### Windows Installation Process
 1. Obtain latest software distrib from the [Releases page](https://github.com/panthernet/ThunderED/releases) and skip to entry #5. If you want to build solution for target platform other than win10-x64 [please read this topic](https://blogs.msdn.microsoft.com/luisdem/2017/03/19/net-core-1-1-how-to-publish-a-self-contained-application/).
