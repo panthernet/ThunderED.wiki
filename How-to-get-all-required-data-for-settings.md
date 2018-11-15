@@ -4,6 +4,8 @@
 2. Get Cient ID
 
 ![](https://user-images.githubusercontent.com/4639349/33805840-d2b112a0-ddb6-11e7-8311-e1ed1af0b388.PNG)
+3. Add Discord bot to you group using this link: https://discordapp.com/oauth2/authorize?&client_id=YOUR_BOT_CLIENT_ID&scope=bot&permissions=0 . Replace **YOUR_BOT_CLIENT_ID ** by your Discord app client ID.
+
 
 ### Channel and guild identifiers
 1. Go to [Discord web site](https://discordapp.com/) and login into your group
