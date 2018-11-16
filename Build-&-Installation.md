@@ -30,3 +30,5 @@ The configuration file setup can be tricky. Go to [How to get all required data 
 3. Run the bot in the mode you like:
   * In the background: `docker run -d -p 8000:8000 thundered`
   * Debug: `docker run -p 8000:8000 thundered`
+
+Note: bot exe folder with the Logs inside will be one level up from the source folder (/Thundered)
