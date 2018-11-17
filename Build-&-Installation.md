@@ -23,12 +23,13 @@ The configuration file setup can be tricky. Go to [How to get all required data 
 * Make docker-compose executable: `chmod +x /usr/local/bin/docker-compose`
 2. Get source code and prepare the package using the following commands as an example:
   * Download source code from Git: `git clone https://github.com/panthernet/ThunderED`
-  * Go to your bot folder: `cd ThunderED`
+  * Go to your bot folder: `cd ThunderED/ThunderED`
   * Create settingsfile from default: `cp settings.def.json settings.json`
   * Edit settings: `nano settings.json`
+  * Go one folder up `cd ..`
   * Build from source code: `docker build -t thundered .`
 3. Run the bot in the mode you like:
   * In the background: `docker run -d -p 8000:8000 thundered`
   * Debug: `docker run -p 8000:8000 thundered`
 
-Note: bot exe folder with the Logs inside will be one level up from the source folder (/Thundered)
+Note: bot exe folder with the Logs should be in `var/lib/docker/overlay2/GUID/diff/app/ThunderED` where GUID is random name. Sort folders by  timestamp and search the most recent.
