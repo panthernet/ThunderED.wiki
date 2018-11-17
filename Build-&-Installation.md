@@ -19,7 +19,7 @@ The configuration file setup can be tricky. Go to [How to get all required data 
 ### Linux Installation Process
 1. Install Docker for Linux. It will pull .NET Core from the image.
 * Install Docker: `sh <(curl -fsSL get.docker.com)`
-* Download docker-compose: `curl -L https://github.com/docker/compose/releases/download/1.21.0/docker-compose-$(uname -s)-$(uname -m) -o /usr/local/bin/docker-compose`
+* Download docker-compose: `sudo curl -L https://github.com/docker/compose/releases/download/1.21.0/docker-compose-$(uname -s)-$(uname -m) -o /usr/local/bin/docker-compose`
 * Make docker-compose executable: `chmod +x /usr/local/bin/docker-compose`
 2. Get source code and prepare the package using the following commands as an example:
   * Download source code from Git: `git clone https://github.com/panthernet/ThunderED`
