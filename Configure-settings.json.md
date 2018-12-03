@@ -154,15 +154,30 @@ This section contains settings for authentication process of *moduleAuthWeb* and
 
 * **authCheckIntervalMinutes** - numeric time interval in minutes to run auth checks of existing users
 * **exemptDiscordRoles** - the list of Discord role names which will not be checked for authentication (admins etc.)
+* **AuthCheckIgnoreRoles** - the list of Discord role names whih will be ignored during auth check
 * **authReportChannel** - numeric ID of the channel to report bot auth actions. Preferably for admins only. Leave 0 to disable.
-* **comAuthChannels** - (REQUIRED) the list of channels where !auth command is allowed
 * **enforceCorpTickers** - automatically assign corp tickers to users
 * **enforceCharName** - automatically assign character names to users (setup Discord group to disallow name change also)
+* **comAuthChannels** - (REQUIRED) the list of channels where !auth command is allowed
+* **DefaultAuthGroup** - optional name of the auth group from AuthGroups list which will be used to generate auth url on !auth command
 * **authGroups** - the list of groups to filter auth requests
   * **group1** - groups must have UNIQUE names
-    * **corpID** - numeric corporation ID. You can leave it 0 if you want to filter by entire alliance.
-    * **allianceID** - numeric alliance ID. Checked ADDITIVELY after the corpID.
+    * **AllowedCorporations** - list of corporations to check for auth
+      * **corpName** - each entry must have unique name
+        * **Id** - numeric corporation ID
+        * **DiscordRoles** - the list of DIscord role names to assign upon successful check against this corp
+    * **AllowedAlliances** - list of alliances to check for auth
+      * **alyName** - each entry must have unique name
+        * **Id** - numeric alliance ID
+        * **DiscordRoles** - the list of DIscord role names to assign upon successful check against this alliance
     * **memberRoles** - the list of exact Discord role names to assign
+    * **authRoles** - the list of DIscord role names who can manually auth preliminary users
+    * **ManualAssignmentRoles** - the list of Discord role names which can be manually assigned to user in Discord and which will be ignored by bot while user successfully passes auth check against this auth group. Will be stripped when user is no longer passing auth check.
+    * **PreliminaryAuthMode** - enable this mode to be able to put applicants on hold after initial auth. They can be examined and accepted/declined later.
+    * **AppInvalidationInHours** - number of hours to keep preliminary applications
+    * **ESICustomAuthRoles** - the list of ESI permission names to fetch during auth
+    * **CustomButtonText** - the text on a web button corresponding to this auth group
+    * **DefaultMention** - default Discord mention upon successful auth
 
 ### "resources" section
 * This section defines some web resource URLs which the bot will use
