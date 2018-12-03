@@ -1,4 +1,4 @@
-### Updated according to bot version 1.1.7
+### Updated according to bot version 1.2.4
 
 Okay the most difficult part of the setup is correct settings configuration. Here is the breakdown of all the settings with the REQUIRED mark meaning the setting must be filled with correct value before you start the bot or corresponding module.
 
@@ -42,6 +42,8 @@ Contains general bot settings
 * **moduleNullsecCampaign** - enable nullsec entosis campaign notification module
 * **moduleFWStats** - enable !fwstats command module
 * **moduleLPStock** - enable module for LP queries (WIP)
+* **moduleHRM** - enable HRM module for character inspection that passed auth with ESI permissions
+* **ModuleSystemLogFeeder** - enable bot internal log feed into specified Discord channel
 
 * **zkillLiveFeedRedisqID** - optional ZKill RedisQ queue name to fetch kills from. Could be any text value but make sure it is not simple and is quite unique.
 * **timeFormat** - preferred time format
@@ -55,6 +57,10 @@ Contains general bot settings
 * **requestRetries** - number of web-request retries before treating it as failed
 * **DatabaseFile** - the path to a database file. Default value is **edb.db**
 
+### "SystemLogFeederModule" section
+* **DiscordChannelId** - numeric Discord channel ID
+* **OnlyErrors** - display only critical and error messages
+
 ### "ContinousCheckModule" section
 This module is responsible for different routines not included in other modules which can happen in a set time intervals.
 * **EnableTQStatusPost** - enable posting of TQ status into a Discord channel when it changes
@@ -65,6 +71,15 @@ This module is responsible for different routines not included in other modules 
 * **DailyStatsDefaultCorp** - numeric EVE corporation ID (exclusive with DailyStatsDefaultAlliance)
 * **DailyStatsDefaultAlliance** - numeric EVE alliance ID (exclusive with DailyStatsDefaultCorp)
 
+### "hrmModule" section
+This module is responsinle for JackKnife information storage and inspection
+
+* **UsersAccessList** - the list of EVE character IDs who have access to inspection module
+* **RolesAccessList** - the list of Discord roles who have access to inspection module
+* **AuthTimeoutInMinutes** - web session timeout value
+* **TableEntriesPerPage** - default number of entries per inspection page
+* **TableSkillEntriesPerPage** - number of character skills per page. Default: 20
+
 ### "mailModule" section
 This module allows authenticated characters to feed their in-game mail into the specified Discord channels. Mail will be filtered by specified labels which you can create and assign to you mails in-game.
 
@@ -72,10 +87,15 @@ This module allows authenticated characters to feed their in-game mail into the 
 * **authGroups** - character groups allowed to auth as mail feeders
   * **group1** - group name
     * **id** - character ID
-    * **labels** - list of in game EVE mail label names which will be used to mark and fetch mails
-    * **senders** - list of 'FROM' character IDs to filter incoming mail
     * **includePrivateMail** - include private mail to this feed
-    * **channel** - numeric Discord channel ID to post mail feed
+    * **DefaultChannel** - numeric Discord channel ID to feed all mail by default
+    * **DefaultMention** - default Discord mention to add to each mail
+    * **Filters** - the list of specific mail filters
+      * **filterName** - each name must be unique. All filter criterias are ADDITIVE.
+        * **FilterLabels** - list of in game EVE mail label names which will be used to mark and fetch mails
+        * **FilterSenders** - list of numeric 'FROM' character IDs to filter incoming mail
+        * **FilterMailList** - list of EVE ingame maillist names
+        * **FeedChannel** - numeric Discord channel ID to feed this mail. 0 to use default.
 
 ### "timersModule" section
 This module brings Timers web-page with the SSO auth and filterable read/edit access rights. You can use it to log and receive notifications about important upcoming timers.
@@ -123,13 +143,8 @@ Contains settings for radiusKillFeedModule module. This module uses ZKill RedisQ
     * **radiusConstellationId** - numeric constellation ID. Specifying this will feed KMs from entire constellation.
     * **radiusRegionId** - numeric region ID. Specifying this will feed KMs from entire region.
     * **minimumValue** - minimum ISK value to filter killmails
-
-### "statsModule" section
-This module adds !stat command to Discord channels and ability to auto display daily stats for selected entity.
-
-* **autoDailyStatsChannel** - numeric discord channel ID for auto posting daily stats upon new day. Leave 0 to disable.
-* **autoDailyStatsDefaultCorp** - [REQUIRED or set alliance] autoDailyStat default numeric corporation ID to display stats for
-* **autoDailyStatsDefaultAlliace** - [REQUIRED or set corp] autoDailyStat default numeric alliance ID to display stats for
+    * **FeedPvpKills** - process PVP kills in this group
+    * **FeedPveKills** - process PVE kills in this group
 
 ### "liveKillFeedModule" section
 Contains settings for liveKillFeed module. This module uses ZKill RedisQ to fetch live killmails as they're happening in EVE. If you want reliable KM feed only for your corp or ally please use reliableKillFeed module.
@@ -148,6 +163,8 @@ Contains settings for liveKillFeed module. This module uses ZKill RedisQ to fetc
     * **bigKillValue** - minimum KM ISK value to be considered as BIG for this group
     * **bigKillChannel** - post BIG KMs to separate channel. Numeric channel ID value.
     * **bigKillSendToGeneralToo** - also post big kills to the channel specified in **discordChannel** setting
+    * **FeedPvpKills** - process PVP kills in this group
+    * **FeedPveKills** - process PVE kills in this group
 
 ### "WebAuthModule" section - settings for authWeb and authCheck modules
 This section contains settings for authentication process of *moduleAuthWeb* and *moduleAuthCheck* modules. 
@@ -281,17 +298,4 @@ This module posts notifications about nullsec sovereignty campaigns in selected 
     * **ReportNewCampaign** - send notification message upon finding new campaign
     * **DiscordChannelId** - Discord numeric channel ID to post notifications
 
-### "hrmModule" section
-This module is responsinle for JackKnife information storage and inspection
 
-* **UsersAccessList** - the list of EVE character IDs who have access to inspection module
-* **RolesAccessList** - the list of Discord roles who have access to inspection module
-* **AuthTimeoutInMinutes** - web session timeout value
-* **TableEntriesPerPage** - default number of entries per inspection page
-* **TableSkillEntriesPerPage** - number of character skills per page. Default: 20
-
-### "SystemLogFeederModule" section
-Feeds bot console logs to specified Discord channel
-
-* **DiscordChannelId** - numeric Discord channel ID
-* **OnlyErrors** - feed only critical and error messages
