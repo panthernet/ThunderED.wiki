@@ -25,7 +25,7 @@ Switch between your channels to get their IDs from URL.
 2. Remember **TOKEN** value on a BOT page in the menu (will be put into settings.json)
 3. Get Cient ID
 
-![](https://user-images.githubusercontent.com/4639349/33805840-d2b112a0-ddb6-11e7-8311-e1ed1af0b388.PNG)
+![](http://joxi.ru/L219d8nIR6nxv2.jpg)
 4. Add Discord bot to you group using this link: https://discordapp.com/oauth2/authorize?&client_id=YOUR_BOT_CLIENT_ID&scope=bot&permissions=0 . Replace **YOUR_BOT_CLIENT_ID ** by your Discord app client ID.
 
 5. **IMPORTANT!** Assign Discord role to the bot inside your group with the privileges to change roles, names, etc. (preferably Admin). Make sure this role is **on top** of the common member roles in the Discord group role settings window. 
