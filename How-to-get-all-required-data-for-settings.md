@@ -1,23 +1,35 @@
+## Introduction
+
+This guide also covers one important thing: how to correctly bind your Discord, CCP app and Bot together.
+In short:
+ * Create Discord group and remember its GuildID (will be put into settings.json)
+ * Create Discord bot on their web site, add it to your Discord group. Remember TOKEN (will be put into settings.json)
+ * Create CCP app on their web site and remember **Client ID** and **Secret Key** (will be put into settings.json)
+
+Read below for the detailed explanation.
+
 ## Discord IDs
-### Bot ID
-1. Go to [settings](https://discordapp.com/developers/applications/me/create) and create new bot
-2. Get Cient ID
-
-![](https://user-images.githubusercontent.com/4639349/33805840-d2b112a0-ddb6-11e7-8311-e1ed1af0b388.PNG)
-3. Add Discord bot to you group using this link: https://discordapp.com/oauth2/authorize?&client_id=YOUR_BOT_CLIENT_ID&scope=bot&permissions=0 . Replace **YOUR_BOT_CLIENT_ID ** by your Discord app client ID.
-
-4. **IMPORTANT!** Assign bot Discord role with the privileges to change roles, names, etc. (preferably Admin). Make sure this role is **on top** of the common member roles in the Discord group rle settings window. 
-
 ### Channel and guild identifiers
-1. Go to [Discord web site](https://discordapp.com/) and login into your group
+1. Go to [Discord web site](https://discordapp.com/) and login into your group (or create new one)
 2. Enter required channel
 3. Look at the URL in your browser. For example: https://discordapp.com/channels/415097131124160779/415097964180847113
 
 where
-  * 415097131124160779 - your guild ID
+  * 415097131124160779 - your guild ID (will be put into settings.json)
   * 415097964180847113 - your current channel ID
 
 Switch between your channels to get their IDs from URL.
+
+### Bot ID
+1. Go to [settings](https://discordapp.com/developers/applications/me/create) and create new bot
+2. Remember **TOKEN** value on a BOT page in the menu (will be put into settings.json)
+3. Get Cient ID
+
+![](https://user-images.githubusercontent.com/4639349/33805840-d2b112a0-ddb6-11e7-8311-e1ed1af0b388.PNG)
+4. Add Discord bot to you group using this link: https://discordapp.com/oauth2/authorize?&client_id=YOUR_BOT_CLIENT_ID&scope=bot&permissions=0 . Replace **YOUR_BOT_CLIENT_ID ** by your Discord app client ID.
+
+5. **IMPORTANT!** Assign Discord role to the bot inside your group with the privileges to change roles, names, etc. (preferably Admin). Make sure this role is **on top** of the common member roles in the Discord group role settings window. 
+
 
 ## CCP IDs
 ### Developer Application
@@ -31,8 +43,8 @@ Switch between your channels to get their IDs from URL.
     * **esi-universe.read_structures.v1: Allows querying the location and type of structures that the character has docking access at**
     * **esi-mail.send_mail.v1**: Allows send e-mail on behalf of the character
     * **esi-mail.read_mail.v1**: Allows read character e-mail
-  * Enter callback url identical to the external IP and Port in settings.json file like: http://127.0.0.1:3000/callback.php . Don't forget to strictly specify **callback.php** file endpoint.
-4. Copy **Client ID** and **Secret Key** from apps main page
+  * Enter callback url identical to the external IP and Port in settings.json file like: http://127.0.0.1:3000/callback.php . Don't forget to strictly specify **callback.php** file endpoint. You can do it later when you setup your bot instance and find out what external address/port you will use.
+4. Remember **Client ID** and **Secret Key** from apps main page (will be put into settings.json)
 
 ## EVE IDs
 ### Character, System, Region, Corporation or Alliance ID
