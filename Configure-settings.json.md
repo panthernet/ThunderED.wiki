@@ -32,7 +32,7 @@ Contains general bot settings
 * **moduleRadiusKillFeed** - enable live radius kills feed around selected systems based on ZKill RedisQ
 * **modulePriceCheck** - enable price check module (!pc, !jita etc. commands)
 * **moduleTime** - enable eve time module (!time command)
-* **moduleFleetup** - (NOT IMPLEMENTED) enable fleetUp module
+* **moduleFleetup** - enable fleetUp module
 * **moduleJabber** - enable jabber integration module
 * **moduleMOTD** - (NOT IMPLEMENTED) enable channel MOTD module
 * **moduleNotificationFeed** - enable notifications feed module
