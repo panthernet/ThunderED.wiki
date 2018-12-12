@@ -26,10 +26,13 @@ The configuration file setup can be tricky but we have **config editor** app sup
   * Go to your bot folder: `cd ThunderED/ThunderED`
   * Create settingsfile from default: `cp settings.def.json settings.json`
   * Edit settings: `nano settings.json`
+    * Set **DatabaseFile** param to some static location on your machine. Docker creates containers dynamically so DB file will be overwritten on rebuid.
   * Go one folder up `cd ..`
   * Build from source code: `docker build -t thundered .`
 3. Run the bot in the mode you like:
   * In the background: `docker run -d -p 8000:8000 thundered`
   * Debug: `docker run -p 8000:8000 thundered`
+
+**WARNING: If you use Digital Ocean hosting please use search on #general channel on our Discord to solve possible IP/Port issues.**
 
 Note: bot exe folder with the Logs should be in `var/lib/docker/overlay2/GUID/diff/app/ThunderED` where GUID is random name. Sort folders by  timestamp and search the most recent.
