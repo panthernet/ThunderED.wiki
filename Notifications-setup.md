@@ -8,4 +8,6 @@ Notifications utilize the ESI API which require user responsible for feeding to 
 3. Auth on the CCP web site under the authorized character.
 4. That's all. At this point the bot will get ESI refresh token it will use to fetch notifications.
 
+**WARNING: Due to CCP restrictions citadel names can only be resolved if the feeding character or his corporation is added to the citadel ACL (access list).**
+
 Note: If feeder wants to stop feeding notifications he should remove the bot access rights from EVE account settings [here](https://community.eveonline.com/support/third-party-applications).
