@@ -10,7 +10,7 @@ The configuration file setup can be tricky but we have **config editor** app sup
 
 2. If you want to compile the source code you had to install Visual Studio 2017 with selected .NET Core dev components and then grab bot source code from the main page on the GitHub.
 3. Open solution in VS and publish **ThunderED** project (win10-x64/Release by default)
-4. Copy results from the **ThunderED\bin\Debug\netcoreapp2.0** folder to your designated server.
+4. Copy results from the **ThunderED\bin\Release\netcoreappX.X** folder to your designated server.
 
 5. (Optional) Obtain static IP or domain name for your server or web authentication will not work as CCP app requires static callback address available from the internet to send auth data.
 6. Create and setup **settings.json** config file based on the **settings.def.json** file included in the package
