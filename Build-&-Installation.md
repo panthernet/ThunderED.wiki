@@ -1,6 +1,6 @@
 You can compile .NET core source code to self-sufficient application for many different platforms or use precompiled versions supplied with each app release on GitHub. NO additional software dependencies are required.
 
-The configuration file setup can be tricky. Go to [How to get all required data for settings](https://github.com/panthernet/ThunderED/wiki/How-to-get-all-required-data-for-settings) page to find out what settings you have to set.
+The configuration file setup can be tricky but we have **config editor** app supplied with each release. Go to [How to get all required data for settings](https://github.com/panthernet/ThunderED/wiki/How-to-get-all-required-data-for-settings) page to find out what settings you have to set.
 
 ### Preparations
 * Create Discord bot and CCP app. ([Look here for a guide.](https://github.com/panthernet/ThunderED/wiki/How-to-get-all-required-data-for-settings))
