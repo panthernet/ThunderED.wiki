@@ -1,6 +1,6 @@
 ### Updated according to bot version 1.2.4
 
-**HEY THERE!** We have a **CONFIG EDITOR** for this job. It might noet be the best thing ever but will help you to understand settings and avoid errors. Tooltips and validation at hand! Check the latest bot release for a zip file.
+**HEY THERE!** We have a **CONFIG EDITOR** for this job. It might not be the best thing ever but will help you to understand settings and avoid errors. Tooltips and validation at hand! Check the latest bot release for a zip file.
 
 Okay the most difficult part of the setup is correct settings configuration. Here is the breakdown of all the settings with the REQUIRED mark meaning the setting must be filled with correct value before you start the bot or corresponding module.
 
