@@ -6,7 +6,8 @@ Okay the most difficult part of the setup is correct settings configuration. Her
 
 [Check this page](https://github.com/panthernet/ThunderED/wiki/How-to-get-all-required-data-for-settings) to find out how to obtain all required IDs.
 
-**WARNING**: some settings that have groups are dependant on group names to store data in DB and some data releated to this group can be lost if group name is changed. Such config settings will be marked as **[SENSITIVE]**.
+SOME BASIC RULES
+* Group names must be unique within one host
 
 ### "config" section
 Contains general bot settings
