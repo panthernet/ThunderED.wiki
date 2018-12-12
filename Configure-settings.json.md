@@ -8,6 +8,7 @@ Okay the most difficult part of the setup is correct settings configuration. Her
 
 SOME BASIC RULES
 * Group names must be unique within one host
+* Use https://jsonformatter.org/ to validate your config in case you've made a mistake while editing
 
 ### "config" section
 Contains general bot settings
