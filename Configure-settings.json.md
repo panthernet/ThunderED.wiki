@@ -9,6 +9,7 @@ Okay the most difficult part of the setup is correct settings configuration. Her
 SOME BASIC RULES
 * Group names must be unique within one host
 * Use https://jsonformatter.org/ to validate your config in case you've made a mistake while editing
+* All parameters deleted from the file will be set to default values automatically. Feel free to clean up your config file if you wish. Though consider leaving vital params filled with correct values.
 
 ### "config" section
 Contains general bot settings
