@@ -1,15 +1,18 @@
+**NOTE**: Sample config sections for all modes are available in the default settings file. Also keep in mind that we have **CONFIG EDITOR** tool to help with the configuration tuning. Get it with the latest release.
+
 Web authentication module support different modes:
 
 * MODE1: General auth with no special permissions
 * MODE2: General auth with special ESI permissions request from applicant. Creates separate auth button on web server.
 * MODE3: Preliminary auth with special ESI permissions request from applicant. Creates separate auth button on web server.
 * MODE4: General or preliminary auth using character Standings system.
+* MODE5: Guest mode
 
-### MODE1
+### MODE1 - General Auth
 
 In this mode no additional permissions are requested from applicants. It is simple and straightforward: applicant will be successfully authenticated if his corp or alliance is specified in **AllowedCorporations** or **AllowedAlliances** params.
 
-### MODE2
+### MODE2 - General Auth with ESI permissions
 
 Same as MODE1 with one notable change. Applicants will receive request during auth process to share ESI permissions specified in **ESICustomAuthRoles** param. Upon successful authentication bot will receive refresh token which will be used to get valid user access tokens from CCP to be able to query data limited by specified ESI permissions. Refresh tokens are stored in a database and can be invalidated by user at any time in EVE Online account settings on CCP web site.
 **NOTE: You have to add all required ESI permissions to your CCP app before you can use them in auth process**
@@ -31,6 +34,10 @@ Access checks are controlled by filters in **StandingFilters** param block. Avai
 * **ge** - standing GREATER THAN OR EQUAL to specified value
 
 **WARNING**: Make sure filters will not overlap numeric standing value to avoid possible conflicts. The bot will process values in the following modifier order: **eq -> le -> ge -> lt -> gt**
+
+### MODE5 - Guest Mode
+
+To enable guest mode just leave **AllowedCorporations** and **AllowedAlliances** params empty. This will allow any applicant to authorize in your bot. If you want to set special guest role for these users then just add corporation with 0 identifier to the **AllowedCorporations** list and specify role in **DiscordRoles** param.
 
 ### JackKnife Setup
 Considering the above you can build your own "JackKnife" recruitment process for selected group as following:
