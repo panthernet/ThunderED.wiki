@@ -33,7 +33,7 @@ Access checks are controlled by filters in **StandingFilters** param block. Avai
 * **le** - standing LESS THAN OR EQUAL to specified value
 * **ge** - standing GREATER THAN OR EQUAL to specified value
 
-**WARNING**: Make sure filters will not overlap numeric standing value to avoid possible conflicts. The bot will process values in the following modifier order: **eq -> le -> ge -> lt -> gt**
+**WARNING**: Make sure filters do not overlap numeric standing values to avoid possible conflicts. The bot will process values in the following modifier order: **eq -> le -> ge -> lt -> gt**
 
 ### MODE5 - Guest Mode
 
