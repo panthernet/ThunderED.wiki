@@ -13,7 +13,7 @@ The configuration file setup can be tricky but we have **config editor** app sup
 4. Copy results from the **ThunderED\bin\Release\netcoreappX.X** folder to your designated server.
 
 5. (Optional) Obtain static IP or domain name for your server or web authentication will not work as CCP app requires static callback address available from the internet to send auth data.
-6. Create and setup **settings.json** config file based on the **settings.def.json** file included in the package
+6. Create and setup **settings.json** config file based on the **settings.def.json** file included in the package. You can use **config editor** for this (mentioned above).
 7. Run ThunderED.exe
 
 ### Linux Installation Process
