@@ -46,21 +46,56 @@ Contains general bot settings
 * **moduleIncursionNotify** - enable incursion notifications module
 * **moduleNullsecCampaign** - enable nullsec entosis campaign notification module
 * **moduleFWStats** - enable !fwstats command module
-* **moduleLPStock** - enable module for LP queries (WIP)
+* **moduleLPStock** - enable module for LP queries (stats) and !lp commands
 * **moduleHRM** - enable HRM module for character inspection that passed auth with ESI permissions
 * **ModuleSystemLogFeeder** - enable bot internal log feed into specified Discord channel
+* **ModuleContractNotifications** - enable module for contracts feed
 
-* **zkillLiveFeedRedisqID** - optional ZKill RedisQ queue name to fetch kills from. Could be any text value but make sure it is not simple and is quite unique.
+* **zkillLiveFeedRedisqID** - optional ZKill RedisQ queue name to fetch kills from. Could be any text value but make sure it is not simple and is quite unique. NOT USED if you use WebSockets mode.
 * **timeFormat** - preferred time format
 * **shortTimeFormat** - preferred short time format
 * **welcomeMessage** - display welcome message with authentication offer to all new users joining your Discord group hallway
 * **cachePurgeInterval** - time interval in minutes to purge all outdated cache
 * **memoryUsageLimitMb** - memory usage limit in Mb. If app reaches that limit it will try to free some memory.
 * **logSeverity** - log all the app messages by specified severity and above (Values: Info, Error, Critical)
-* **logNewNotifications** - FALSE by default. Set to TRUE if you want to log all raw notifications data the bot will fetch. This is needed to catch notifications which the bot could not yet process. Send me acquired data to add notifications you will like to be processed by the bot.
-* **databaseProvider** - database provider. Default value is **sqlite**.
+* **logNewNotifications** - TRUE by default. Will log all raw notifications data the bot fetches. This is needed to catch notifications which the bot could not yet process. Send me acquired data to add new notifications into bot.
 * **requestRetries** - number of web-request retries before treating it as failed
-* **DatabaseFile** - the path to a database file. Default value is **edb.db**
+* **extendedESILogging** - detailed ESI query logs
+* **ESIAddress** - web address for ESI endpoint. Default: https://esi.evetech.net/
+* **UseHTTPS** - (WIP) should allow work using https protocol. Might not work as expected.
+* **RunAsServiceCompatibility** - forbids all console calls which can cause problems when bot is running as service
+* **DisableLogIntoFiles** - disables log file generation with the exceptance of critical errors
+* **UseSocketsForZKillboard** - use WebSockets for ZKill feeds which is way better than RedisQ mode. True by default.
+* *ZKillboardWebSocketUrl* - ZKill webscokets url
+
+### "Database" section
+* **databaseProvider** - (REQUIRED) database provider. Default value is **sqlite**. Values: sqlite, mysql
+* **DatabaseFile** - the path to a database file for file-based DB. Default value is **edb.db**
+* **ServerAddress** - DB server address
+* **ServerPort** - DB server port
+* **DatabaseName** - DB schema or database name
+* **UserId** - DB username
+* **Password** - DB user password
+* **CustomConnectionString** - (OPTIONAL) when this param is specified its value will be used as a connection string for a DB overriding all data specified above
+
+### "ContractNotificationsModule" section
+* **CheckIntervalInMinutes** - time interval to check for contract changes
+* **MaxTrackingCount** - maximum number of recent contracts to keep track for. Default value is 150.
+* **Groups** - feed groups
+  * **GroupName** - each group must have unique name
+    * **CharacterIDs** - list of numeric character IDs who will feed contract data
+    * **ButtonText** - custom button text for web authentication as contract feeder
+    * **DefaultMention** - default discord message mention. Default: @here
+    * **FeedPersonalContracts** - this
+    * **FeedCorporateContracts** - this
+    * **Filters** - group filters collection
+      * **FilterName** - filter names
+        * **FeedIssuedBy** - include contracts issued by feeder
+        * **FeedIssuedTo** - include contracts received by feeder
+        * **Statuses** - list of allowed contract statuses. Values: "finished_issuer", "finished_contractor", "finished", "cancelled", "rejected", "failed", "deleted", "reversed", "in_progress", "outstanding"
+        * **Availability** - list of allowed availability values. Values: "public", "personal", "corporation", "alliance"
+        * **Types** - list of allowed contract types. Values: "unknown", "item_exchange", "auction", "courier", "loan"
+        * **DiscordChannelId** - numeric Discord channel ID to feed filtered data
 
 ### "SystemLogFeederModule" section
 * **DiscordChannelId** - numeric Discord channel ID
@@ -68,13 +103,17 @@ Contains general bot settings
 
 ### "ContinousCheckModule" section
 This module is responsible for different routines not included in other modules which can happen in a set time intervals.
-* **EnableTQStatusPost** - enable posting of TQ status into a Discord channel when it changes
-* **TQStatusPostMention** - use this mention in the message
+* **EnableTQStatusPost** - enable TQ status posting into a Discord channel when it changes
+* **TQStatusPostMention** - default Discord mention for messages
 * **TQStatusPostChannels** - list of numeric Discord channel IDs to post messagess into
-* **EnableDalyStatsPost** - enable daily post of corp or alliance ZKB stats
-* **DailyStatsChannel** - numeric Discord channel ID to post message
-* **DailyStatsDefaultCorp** - numeric EVE corporation ID (exclusive with DailyStatsDefaultAlliance)
-* **DailyStatsDefaultAlliance** - numeric EVE alliance ID (exclusive with DailyStatsDefaultCorp)
+
+### "StatsModule" section
+* **EnableStatsCommand** - enable !stats command
+* **DailyStatsGroups** - groups for daily stats posts
+  * **GroupName** - group name
+    * **DailyStatsChannel** - numeric Discord channel ID to post message
+    * **DailyStatsCorp** - numeric EVE corporation ID (exclusive with DailyStatsAlliance)
+    * **DailyStatsAlliance** - numeric EVE alliance ID (exclusive with DailyStatsCorp)
 
 ### "hrmModule" section
 This module is responsinle for JackKnife information storage and inspection
@@ -105,25 +144,24 @@ This module allows authenticated characters to feed their in-game mail into the 
 ### "timersModule" section
 This module brings Timers web-page with the SSO auth and filterable read/edit access rights. You can use it to log and receive notifications about important upcoming timers.
 
-* **autoAddTimerForReinforceNotifications** - automatically add timer event upon receiving structure reinforce notification (if notifications feed module is enabled)
 * **authTimeoutInMinutes** - web session timeout in minutes
+* **autoAddTimerForReinforceNotifications** - automatically add timer event upon receiving structure reinforce notification (if notifications feed module is enabled)
+* **TinyUrl** - optional short custom url MANUALLY generated by YOU and wrapping the possibly long timers auth url
+* **grantEditRolesToDiscordAdmins** - auto grant editor roles to Discord admins based on the config section 
 * **announces** - list of numeric values representing the time in minutes to send timer reminder message to discord when specified amount of minutes is left before the timer ends
 * **announceChannel** - Discord channel ID for announce messages
-* **grantEditRolesToDiscordAdmins** - auto grant editor roles to Discord admins based on the config section **discordAdminRoles**. Users must be authenticated using the WebAuth module to save their roles into database.
-* **TinyUrl** - optional short custom url MANUALLY generated by YOU and wrapping the possibly long timers auth url
 * **TimeInputFormat** - time format for input fields. Default: DD.MM.YYYY hh:mm
+* **DefaultMention** - default Discord mention
 * **accessList** - list of entities which has view access to the timers page
   * **group1** - group name
-    * **id** - numeric ID value of the entity
-    * **isAlliance** - is this an alliance or corporation ID
-    * **isCharacter** - is this a character ID. Has priority over **isAlliance** value
-    * **IsCorporation** - is this a corporation ID
+    * **AllianceIDs** - list of numeric alliance ID values
+    * **CharacterIDs** - list of numeric characterID values
+    * **CorporationIDs** - list of numeric corporation ID values
 * **editList** - list of entities which has edit access on the timers page
   * **group1** - group name
-    * **id** - numeric ID value of the entity
-    * **isAlliance** - is this an alliance or corporation ID
-    * **isCharacter** - is this a character ID. Has priority over **isAlliance** value
-    * **IsCorporation** - is this a corporation ID
+    * **AllianceIDs** - list of numeric alliance ID values
+    * **CharacterIDs** - list of numeric characterID values
+    * **CorporationIDs** - list of numeric corporation ID values
 
 ### "webServerModule" section
 Contains setings for the built-in web-server
@@ -139,7 +177,6 @@ Contains setings for the built-in web-server
 ### "radiusKillFeedModule" section
 Contains settings for radiusKillFeedModule module. This module uses ZKill RedisQ to fetch live killmails as they're happening in EVE and filter it by specified radius around selected systems.
 
-* **enableCache** - enable or disable caching. If you're getting many global KMs it might be better to disable it to free database from large chunks of one time data.
 * **groupsConfig** - can have several feeds (groups) defined
   * **group1** - each group can have unique name which will be displayed in a message
     * **radius** - numeric value of number of jump around specified system. Leave 0 and specify radiusSystemId to limit feed by only one system.
@@ -150,11 +187,11 @@ Contains settings for radiusKillFeedModule module. This module uses ZKill RedisQ
     * **minimumValue** - minimum ISK value to filter killmails
     * **FeedPvpKills** - process PVP kills in this group
     * **FeedPveKills** - process PVE kills in this group
+    * **FeedUrlsOnly** - feed data using ZKB url which will automatically unfold in Discord. This is fastest but not customizable method.
 
 ### "liveKillFeedModule" section
 Contains settings for liveKillFeed module. This module uses ZKill RedisQ to fetch live killmails as they're happening in EVE. If you want reliable KM feed only for your corp or ally please use reliableKillFeed module.
 
-* **enableCache** - enable or disable caching. If you're getting many global KMs it might be better to disable it to free database from large chunks of one time data.
 * **bigKill** - numeric value in ISK to consider the kill to be BIG enough
 * **bigKillChannel** - numeric channel ID to post all GLOBAL big kills in EVE, 0 to skip
 * **groupsConfig** - groups for KM filtering
@@ -170,36 +207,56 @@ Contains settings for liveKillFeed module. This module uses ZKill RedisQ to fetc
     * **bigKillSendToGeneralToo** - also post big kills to the channel specified in **discordChannel** setting
     * **FeedPvpKills** - process PVP kills in this group
     * **FeedPveKills** - process PVE kills in this group
+    * **FeedUrlsOnly** - feed data using ZKB url which will automatically unfold in Discord. This is fastest but not customizable method.
 
 ### "WebAuthModule" section - settings for authWeb and authCheck modules
 This section contains settings for authentication process of *moduleAuthWeb* and *moduleAuthCheck* modules. 
 
 * **authCheckIntervalMinutes** - numeric time interval in minutes to run auth checks of existing users
+* **StandingsRefreshIntervalInMinutes** - numeric time interval in minutes to run standings refresh for feeders
 * **exemptDiscordRoles** - the list of Discord role names which will not be checked for authentication (admins etc.)
 * **AuthCheckIgnoreRoles** - the list of Discord role names whih will be ignored during auth check
 * **authReportChannel** - numeric ID of the channel to report bot auth actions. Preferably for admins only. Leave 0 to disable.
-* **enforceCorpTickers** - automatically assign corp tickers to users
-* **enforceCharName** - automatically assign character names to users (setup Discord group to disallow name change also)
 * **comAuthChannels** - (REQUIRED) the list of channels where !auth command is allowed
-* **DefaultAuthGroup** - optional name of the auth group from AuthGroups list which will be used to generate auth url on !auth command
+* **DefaultAuthGroup** - optional name of the auth group from AuthGroups list which will be used to generate auth url on 
+* **enforceCorpTickers** - automatically assign corp tickers to users
+* **enforceAllianceTickers** - automatically assign alliance tickers to users
+* **enforceCharName** - automatically assign character names to users (setup Discord group to disallow name change also)
+!auth command
 * **authGroups** - the list of groups to filter auth requests
   * **group1** - groups must have UNIQUE names
+    * **AllowedCharacters** - list of corporations to check for auth
+      * **charName** - each entry must have unique name
+        * **Id** - numeric character ID
+        * **DiscordRoles** - the list of Discord role names to assign upon successful check against this char
     * **AllowedCorporations** - list of corporations to check for auth
       * **corpName** - each entry must have unique name
         * **Id** - numeric corporation ID
-        * **DiscordRoles** - the list of DIscord role names to assign upon successful check against this corp
+        * **DiscordRoles** - the list of Discord role names to assign upon successful check against this corp
     * **AllowedAlliances** - list of alliances to check for auth
       * **alyName** - each entry must have unique name
         * **Id** - numeric alliance ID
-        * **DiscordRoles** - the list of DIscord role names to assign upon successful check against this alliance
-    * **memberRoles** - the list of exact Discord role names to assign
-    * **authRoles** - the list of DIscord role names who can manually auth preliminary users
+        * **DiscordRoles** - the list of Discord role names to assign upon successful check against this alliance
+    * **authRoles** - the list of Discord role names who can manually auth preliminary users
     * **ManualAssignmentRoles** - the list of Discord role names which can be manually assigned to user in Discord and which will be ignored by bot while user successfully passes auth check against this auth group. Will be stripped when user is no longer passing auth check.
     * **PreliminaryAuthMode** - enable this mode to be able to put applicants on hold after initial auth. They can be examined and accepted/declined later.
     * **AppInvalidationInHours** - number of hours to keep preliminary applications
     * **ESICustomAuthRoles** - the list of ESI permission names to fetch during auth
     * **CustomButtonText** - the text on a web button corresponding to this auth group
     * **DefaultMention** - default Discord mention upon successful auth
+
+    * **StandingsAuth** - enables (standing-based auth)[https://github.com/panthernet/ThunderED/wiki/Advanced-Web-Auth-and-JackKnife-utility] when specified
+      * **CharacterIDs** - list of numeric character IDs authorized to feed standings data
+      * **WebAdminButtonText** - custm web buttton text for feeders authentication
+      * **UseCharacterStandings** - this
+      * **UseCorporationStandings** - this
+      * **UseAllianceStandings** - this
+      * **StandingFilters** - list of standing filters
+        * **defaultFilter** - filter name
+          * **Standings** - list of decimal or integer numbers corresponding to standing value
+          * **Modifier** - modifier to apply. Values: eq, le, ge, lt, gt 
+          * **DiscordRoles** - discord role names to assign
+
 
 ### "resources" section
 * This section defines some web resource URLs which the bot will use
