@@ -19,7 +19,7 @@ Contains general bot settings
 * **botDiscordGame** - this string will be displayed in Discord under the bots name
 * **botDiscordCommandPrefix** - (REQUIRED) single symbol which will represent bot command
 * **discordGuildId** - (REQUIRED) ID of your Discord group (guild)
-* **discordAdminRoles** - (REQUIRED) at least one role name from Discord with admin privilegies
+* **discordAdminRoles** - (REQUIRED) specify all Discord roles with admin privilegies. Users with these roles will also be able to run bot commands which require admin privilegies.
 * **comForbiddenChannels** - the list of numeric channel IDs in which bot commands will be ignored
 * **language** - interface and message language. Supported values: "ru-ru" and "en-us". Note that console text and logs will always be in english. You can add your own translation files in Languages directory.
 * **useEnglishESIOnly** - specifies if queries and results from ESI should be received only in english or using the **language** settings.
