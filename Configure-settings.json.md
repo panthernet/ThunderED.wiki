@@ -1,4 +1,4 @@
-### Updated according to bot version 1.2.4
+### Updated according to bot version 1.2.17
 
 **HEY THERE!** We have a **CONFIG EDITOR** for this job. It might not be the best thing ever but will help you to understand settings and avoid errors. Tooltips and validation at hand! Check the latest bot release for a zip file.
 
@@ -245,7 +245,7 @@ This section contains settings for authentication process of *moduleAuthWeb* and
     * **CustomButtonText** - the text on a web button corresponding to this auth group
     * **DefaultMention** - default Discord mention upon successful auth
 
-    * **StandingsAuth** - enables (standing-based auth)[https://github.com/panthernet/ThunderED/wiki/Advanced-Web-Auth-and-JackKnife-utility] when specified
+    * **StandingsAuth** - enables [standing-based auth](https://github.com/panthernet/ThunderED/wiki/Advanced-Web-Auth-and-JackKnife-utility) when specified
       * **CharacterIDs** - list of numeric character IDs authorized to feed standings data
       * **WebAdminButtonText** - custm web buttton text for feeders authentication
       * **UseCharacterStandings** - this
@@ -290,6 +290,8 @@ This module feeds FleetUp ops notifications into the specified channel.
 * **channel** - numeric Discord channel ID
 * **announce_post** - announce newly posted opses in Discord channel
 * **announce** - list of numeric values representing reminders in minutes before the ops start
+* **DefaultMention** - default Discord mention
+* **FinalTimeMention** - final timer announce mention
 
 ### "ircModule" section
 This module relays messages between IRC and Discord channels
@@ -343,6 +345,7 @@ This module receives chat messages from auxillary **TH_ChatRelay** application a
 This module posts notifications about incursions right after the TQ downtime. Region and Const filters are additive.
 
 * **DiscordChannelId** - numeric Discord channel ID
+* **DefaultMention** - default Discord mention
 * **Regions** - list of numeric region IDs to filter incursions
 * **Constellations** - list of numeric constellation IDs to filter incursions
 * **ReportIncursionStatusAfterDT** - set to **True** if you want bot to post status update about existing incursions. Set to **False** to report only new incursions.
