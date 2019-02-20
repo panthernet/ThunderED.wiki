@@ -1,4 +1,4 @@
-Updated for V1.3.2
+### Updated according to bot version 1.3.2
 
 You can compile .NET core source code to self-sufficient application for many different platforms or use precompiled versions supplied with each app release on GitHub. NO additional software dependencies are required.
 
