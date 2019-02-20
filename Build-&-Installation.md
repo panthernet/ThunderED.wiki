@@ -9,6 +9,7 @@ The configuration file setup can be tricky but we have **config editor** app sup
 * Setup MySQL database (or skip it and use default SQLite out of the box)
   * Install and access MySQL server
   * Deploy **mysql.dump** provided with release and within source code root folder
+  * Make sure that MySQL is allowed to receive external connections
   * Don't forget to setup **Database** config file section later
 
 ### Windows Installation Process
