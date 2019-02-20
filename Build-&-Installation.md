@@ -6,6 +6,10 @@ The configuration file setup can be tricky but we have **config editor** app sup
 
 ### Preparations
 * Create Discord bot and CCP app. ([Look here for a guide.](https://github.com/panthernet/ThunderED/wiki/How-to-get-all-required-data-for-settings))
+* Setup MySQL database (or skip it and use default SQLite out of the box)
+  * Install and access MySQL server
+  * Deploy **mysql.dump** provided with release and within source code root folder
+  * Don't forget to setup **Database** config file section later
 
 ### Windows Installation Process
 1. Obtain latest software distrib from the [Releases page](https://github.com/panthernet/ThunderED/releases) and skip to entry #5. If you want to build solution for target platform other than win10-x64 [please read this topic](https://blogs.msdn.microsoft.com/luisdem/2017/03/19/net-core-1-1-how-to-publish-a-self-contained-application/).
