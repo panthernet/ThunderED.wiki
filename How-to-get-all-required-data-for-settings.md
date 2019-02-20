@@ -39,12 +39,7 @@ Switch between your channels to get their IDs from URL.
 2. Login with your account
 3. Add new application
   * Select **Authentication & API Access** connection type
-  * Select following permissions:
-    * **esi-characters.read_chat_channels.v1: Allows reading a character's chat channels**
-    * **esi-characters.read_notifications.v1: Allows reading a character's pending contact notifications**
-    * **esi-universe.read_structures.v1: Allows querying the location and type of structures that the character has docking access at**
-    * **esi-mail.send_mail.v1**: Allows send e-mail on behalf of the character
-    * **esi-mail.read_mail.v1**: Allows read character e-mail
+  * Select required ESI permissions. Note that it is adviced to select **everything** as these permissions don't expose anything on their own and just means that your app is allowed to work with them.
   * Enter callback url identical to the external IP and Port in settings.json file like: http://127.0.0.1:3000/callback.php . Don't forget to strictly specify **callback.php** file endpoint. You can do it later when you setup your bot instance and find out what external address/port you will use.
 4. Remember **Client ID** and **Secret Key** from apps main page (will be put into settings.json)
 
