@@ -1,4 +1,4 @@
-### Updated according to bot version 1.2.17
+### Updated according to bot version 1.3.2
 
 **HEY THERE!** We have a **CONFIG EDITOR** for this job. It might not be the best thing ever but will help you to understand settings and avoid errors. Tooltips and validation at hand! Check the latest bot release for a zip file.
 
@@ -50,6 +50,7 @@ Contains general bot settings
 * **moduleHRM** - enable HRM module for character inspection that passed auth with ESI permissions
 * **ModuleSystemLogFeeder** - enable bot internal log feed into specified Discord channel
 * **ModuleContractNotifications** - enable module for contracts feed
+* **ModuleSovTracker** - enable module for sov and ADM index changes feed
 
 * **zkillLiveFeedRedisqID** - optional ZKill RedisQ queue name to fetch kills from. Could be any text value but make sure it is not simple and is quite unique. NOT USED if you use WebSockets mode.
 * **timeFormat** - preferred time format
@@ -66,11 +67,12 @@ Contains general bot settings
 * **RunAsServiceCompatibility** - forbids all console calls which can cause problems when bot is running as service
 * **DisableLogIntoFiles** - disables log file generation with the exceptance of critical errors
 * **UseSocketsForZKillboard** - use WebSockets for ZKill feeds which is way better than RedisQ mode. True by default.
-* *ZKillboardWebSocketUrl* - ZKill webscokets url
+* **ZKillboardWebSocketUrl** - ZKill webscokets url
+* **LanguageFilesFolder** - custom language files folder
 
 ### "Database" section
 * **databaseProvider** - (REQUIRED) database provider. Default value is **sqlite**. Values: sqlite, mysql
-* **DatabaseFile** - the path to a database file for file-based DB. Default value is **edb.db**
+* **DatabaseFile** - the path to a database file for file-based DB. Default value is **edb.db**. Linux users are restricted to file name only while Windows users can set absolute and relative paths.
 * **ServerAddress** - DB server address
 * **ServerPort** - DB server port
 * **DatabaseName** - DB schema or database name
@@ -96,6 +98,7 @@ Contains general bot settings
         * **Availability** - list of allowed availability values. Values: "public", "personal", "corporation", "alliance"
         * **Types** - list of allowed contract types. Values: "unknown", "item_exchange", "auction", "courier", "loan"
         * **DiscordChannelId** - numeric Discord channel ID to feed filtered data
+        * **ShowIngameOpen** - boolean value to display url in Discord messages to open contract in game client
 
 ### "SystemLogFeederModule" section
 * **DiscordChannelId** - numeric Discord channel ID
@@ -117,12 +120,32 @@ This module is responsible for different routines not included in other modules 
 
 ### "hrmModule" section
 This module is responsinle for JackKnife information storage and inspection
-
-* **UsersAccessList** - the list of EVE character IDs who have access to inspection module
-* **RolesAccessList** - the list of Discord roles who have access to inspection module
+* AccessList
+  * accessList1
+    * **UsersAccessList** - the list of EVE character IDs who have access to inspection module
+    * **RolesAccessList** - the list of Discord roles who have access to inspection module
+    * **AuthGroupNamesFilter** - filter visible members by their auth group name
+    * **AuthAllianceIdFilter** - filter visible members by their alliance ID
+    * **AuthCorporationIdFilter** - filter visible members by their corporation ID
+    * **ApplyGroupFilterToAwaitingUsers** - applies group filtering to members awaiting auth
+    * **IsAwaitingUsersVisible** - control visibility of awaiting auth members section
+    * **IsDumpedUsersVisible** - control visibility of dumped members section
+    * **IsAuthedUsersVisible** - control visibility of authed members section
+    * **IsSpyUsersVisible** - control visibility of spy members section
+    * **CanSearchMail** - HR user can search mail
+    * **CanKickUsers** - HR user can delete member auth
+    * **CanMoveToSpies** - HR user can move dumped members to spies
+    * **CanSearchMail** - HR user can search mail
+    * **CanInspectAuthedUsers** - HR user can inspect authed members
+    * **CanInspectAwaitingUsers** - HR user can inspect awaiting members
+    * **CanInspectDumpedUsers** - HR user can inspect dumped members
+    * **CanInspectSpyUsers** - HR user can inspect spy members
 * **AuthTimeoutInMinutes** - web session timeout value
 * **TableEntriesPerPage** - default number of entries per inspection page
 * **TableSkillEntriesPerPage** - number of character skills per page. Default: 20
+* **UseDumpForMembers** - use dump section for members otherwise they will be deleted on the first kick request
+* **DumpInvalidationInHours** - dumped members will be deleted from DB when these hours will pass. 0 value will disable clean up.
+* **SpiesMailFeedChannelId** - enables mail feed from spies into specified channel. Default value is 0 - disabled.
 
 ### "mailModule" section
 This module allows authenticated characters to feed their in-game mail into the specified Discord channels. Mail will be filtered by specified labels which you can create and assign to you mails in-game.
@@ -223,6 +246,7 @@ This section contains settings for authentication process of *moduleAuthWeb* and
 * **enforceAllianceTickers** - automatically assign alliance tickers to users
 * **enforceCharName** - automatically assign character names to users (setup Discord group to disallow name change also)
 !auth command
+* **UseOneAuthButton** - enable mode when only one auth button is displayed. In this case the bot will search available groups for authentication. If found auth group contains ESI permissions then user must be authenticated twice using automatic redirects so user logs in once and select character twice.
 * **authGroups** - the list of groups to filter auth requests
   * **group1** - groups must have UNIQUE names
     * **AllowedCharacters** - list of corporations to check for auth
@@ -244,6 +268,7 @@ This section contains settings for authentication process of *moduleAuthWeb* and
     * **ESICustomAuthRoles** - the list of ESI permission names to fetch during auth
     * **CustomButtonText** - the text on a web button corresponding to this auth group
     * **DefaultMention** - default Discord mention upon successful auth
+    * **SkipDiscordAuthPage** - skip Discord auth code but store ESI token for further examination
 
     * **StandingsAuth** - enables [standing-based auth](https://github.com/panthernet/ThunderED/wiki/Advanced-Web-Auth-and-JackKnife-utility) when specified
       * **CharacterIDs** - list of numeric character IDs authorized to feed standings data
