@@ -1,3 +1,5 @@
+Updated for V1.3.2
+
 You can compile .NET core source code to self-sufficient application for many different platforms or use precompiled versions supplied with each app release on GitHub. NO additional software dependencies are required.
 
 The configuration file setup can be tricky but we have **config editor** app supplied with each release. Go to [How to get all required data for settings](https://github.com/panthernet/ThunderED/wiki/How-to-get-all-required-data-for-settings) page to find out what settings you have to set.
@@ -29,9 +31,10 @@ The configuration file setup can be tricky but we have **config editor** app sup
     * Set **DatabaseFile** param to some static location on your machine. Docker creates containers dynamically so DB file will be overwritten on rebuid.
   * Go one folder up `cd ..`
   * Build from source code: `docker build -t thundered .`
-3. Run the bot in the mode you like:
-  * In the background: `docker run -d -p 8000:8000 thundered`
-  * Debug: `docker run -p 8000:8000 thundered`
+3. Prepare static data directory, for example: **mkdir /opt/thunder** and copy **settings.json** into newly created folder
+4. Run bot in the mode you like:
+  * In the background: `docker run -d -p 8000:8000 -v /opt/thunder:/app/ThunderED/Data thundered:latest`
+  * Debug: `docker run -p 8000:8000 -v /opt/thunder:/app/ThunderED/Data thundered:latest`
 
 **WARNING: If you use Digital Ocean hosting please use search on #general channel on our Discord to solve possible IP/Port issues.**
 
