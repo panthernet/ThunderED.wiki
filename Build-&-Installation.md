@@ -41,6 +41,6 @@ The configuration file setup can be tricky but we have **config editor** app sup
   * In the background: `docker run -d -p 8000:8000 -v /opt/thunder:/app/ThunderED/Data thundered:latest`
   * Debug: `docker run -p 8000:8000 -v /opt/thunder:/app/ThunderED/Data thundered:latest`
 
-**WARNING: If you use Digital Ocean hosting please use search on #general channel on our Discord to solve possible IP/Port issues.**
+**WARNING: If you use Digital Ocean hosting please use search on #general channel on our Discord to solve possible IP/Port issues. In short: with DO you should add firewall rule to accept port 8000 as all ports there are closed by default.**
 
 Note: bot exe folder with the Logs should be in `var/lib/docker/overlay2/GUID/diff/app/ThunderED` where GUID is random name. Sort folders by  timestamp and search the most recent.
