@@ -1,12 +1,21 @@
+**Updated for version 1.3.4**
+
 **NOTE**: Sample config sections for all modes are available in the default settings file. Also keep in mind that we have **CONFIG EDITOR** tool to help with the configuration tuning. Get it with the latest release.
 
-Web authentication module support different modes:
+Web authentication module support different modes. All of them have sample groups available in default settings file.
+There are following topics available in this article:
 
 * MODE1: General auth with no special permissions
 * MODE2: General auth with special ESI permissions request from applicant. Creates separate auth button on web server.
 * MODE3: Preliminary auth with special ESI permissions request from applicant. Creates separate auth button on web server.
 * MODE4: General or preliminary auth using character Standings system.
-* MODE5: Guest mode
+* MODE5: Guest mode with/without ESI permissions
+* MODE6: Alt characters auth mode - bind alt chars to your main without Discord auth
+* SIMPLIFIED Auth Mode - fast and effective auth management
+* GENERAL TIPS
+* JackKnife utility setup
+
+Scroll down to know more information.
 
 ### MODE1 - General Auth
 
@@ -39,13 +48,37 @@ Access checks are controlled by filters in **StandingFilters** param block. Avai
 
 To enable guest mode just leave **AllowedCorporations** and **AllowedAlliances** params empty. This will allow any applicant to authorize in your bot. If you want to set special guest role for these users then just add corporation with 0 identifier to the **AllowedCorporations** list and specify role in **DiscordRoles** param.
 
-### JackKnife Setup
+### MODE 6 - Alt characters authentication
+Set **BindToMainCharacter** to **true** for a group with empty **Allowed*** params. This will force this group to act as an alt binding group which will have separate auth button and registration process.
+In this mode you can bind alt characters with custom ESI permissions to the already authed main characters. Alt characters are dependant from the main character i.e. will be deleted if main character auth is deleted. They can be inspected in HR module and will be a subject for a subset of some Discord commands.
+
+### SIMPLIFIED Auth Mode
+This is not a standalone auth mode but rather an extension to any auth group predefined in **settings.json** file. It allows you to simplify auth management process when you have to add/remove entities from auth groups a lot.
+
+Take a look at the **_simplifiedAuth.def.txt** file which is supplied with the bot release. Rename it to **_simplifiedAuth.txt** and place into the static data folder where your **settings.json** file reside. 
+Each entry in this file corresponds to separate corp/alliance declared by its name rather than ID. Let's take an example:
+`Goonswarm Federation|GuestAuthGroup|GuestRole,TempRole`
+All fields  in an entry are | delimeted and Discord roles are comma delimited. Here is `Goonswarm Federation` stands for entity name, `GuestAuthGroup` is auth group name from your settings file and `GuestRole,TempRole` are Discord roles to assign upon successful authentication.
+
+All entries specified in this file will be automaticaly injected into existing auth groups upon bot startup/rehash. Basically you have to preconfigure auth groups in **settings.json** file once and use this file to effectively manage authentication process.
+
+### General Tips!
+* Set **UseOneAuthButton** to **true** to enable one-button auth mode with only one auth button. If authenticating character matches a group with ESI permissions specified he will require to auth twice (automatically redirected): first for group search and second for ESI permissions fetch. You can also set **ExcludeFromOneButtonMode** to **true** on a group level to exclude this group from one-button mode.
+* If you want to have custom Discord roles which are not specified in auth groups and not assigned automatically then you have several params to do so:
+  * **exemptDiscordRoles**: if member has a role from this list it will not pass authentication at all meaning that this role will persist even if he will leave your corp/alliance. Manage these roles with caution.
+  * **ManualAssignmentRoles** are roles which can be assigned to authed members within an auth group and will persist until member authentication is failed (due to leaving corp/alliance). These roles will be stripped when auth check is failed for the assigned member.
+
+## JackKnife Setup
 Considering the above you can build your own "JackKnife" recruitment process for selected group as following:
 
-1. Create auth group with **PreliminaryAuthMode** set to **true**. This will force group to accept all auth requests and enable refresh token fetch. All appllicants will be put on hold for consequent actions.
+1. Create auth group with **PreliminaryAuthMode** set to **true**. This will force group to accept all auth requests and enable refresh token fetch if **ESICustomAuthRoles** is specified. All appllicants will be put on hold for consequent actions.
 2. An applicant should confirm his registration in Discord using **!auth confirm CODE** command displayed during auth process. It is needed to bind EVE character to Discord account.
 
-Now the data from the applicants will be available for review in the HRM Module web page.
+Now the applicant will be available for inspection in HR Module web page.
 Decision:
-* If you decide to accept applicant then just invite him to your corporation and the bot will automatically auth him in Discord based on **AllowedCorporations** and **AllowedAlliances** params.
-* If you decide to decline application you can set **AppInvalidationInHours** param which will delete applications when specified amount of hours has passed, decline them manually in HRM module or by using **!auth decline CODE/ID** command. Additional buttons on the web page will be available in some later release.
+* If you decide to accept applicant then just invite him to your corporation and the bot will automatically auth him in Discord based on **AllowedCorporations** and **AllowedAlliances** params of the auth group.
+* If you decide to decline application you can set **AppInvalidationInHours** param which will delete applications when specified amount of hours has passed, decline them manually in HRM module or by using **!auth decline CODE/ID** command. 
+
+HR module also affects management process by introducing **UseDumpForMembers** param which will enable dumpster section for characters. Instead of being deleted when their auth fail (or manually) they will be put into dumpster - a temporary buffer which allows you to cancel the delete operation or move this character into SPIES section.
+
+SPIES section is designated for characters that has left your corp/alliance and joined some other entity you're interested in spying on. The amount of the information available from them completely depends on the ESI permissions they had authed with before. **Note that even if ThunderED supports this kind of section its Author is not responsible for potential CCP EULA breach on the bot Client side which might be related to excessive spying using 3rd party tools. It is left up to you to inform your users that their ESI tokens will be stored in the database and can be invalidated by the users themselves.**
