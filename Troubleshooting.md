@@ -1,3 +1,5 @@
+**ADVICE**: [Join our Discord group](https://discord.gg/UsnY6UR) and check pinned messages in #general channel.
+
 ### Console log spams "Starting Web Server" message
 This behavior means that bot app can't initialize built-in web server using the settings specified in **settings.json** file. Usually it means that specified port is being used by another application or is closed by your OS/router/provider/whatever. If your host machine don't have direct access to your internet IP (e.g. you use router hardware) may be it is wise to configure port forwarding to route requests from you external IP:PORT to internal network IP:PORt available to your host machine.
 
