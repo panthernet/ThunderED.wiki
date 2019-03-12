@@ -63,6 +63,7 @@ All fields  in an entry are | delimeted and Discord roles are comma delimited. H
 All entries specified in this file will be automaticaly injected into existing auth groups upon bot startup/rehash. Basically you have to preconfigure auth groups in **settings.json** file once and use this file to effectively manage authentication process.
 
 ### General Tips!
+* **DO NOT** rename auth groups in config file as it will invalidate authentication for members authed under these groups. If you want to change group name for some reason please refer to !rngroup command: run it, stop the bot, change group name inside the config file and run the bot again.
 * Set **UseOneAuthButton** to **true** to enable one-button auth mode with only one auth button. If authenticating character matches a group with ESI permissions specified he will require to auth twice (automatically redirected): first for group search and second for ESI permissions fetch. You can also set **ExcludeFromOneButtonMode** to **true** on a group level to exclude this group from one-button mode.
 * If you want to have custom Discord roles which are not specified in auth groups and not assigned automatically then you have several params to do so:
   * **exemptDiscordRoles**: if member has a role from this list it will not pass authentication at all meaning that this role will persist even if he will leave your corp/alliance. Manage these roles with caution.
