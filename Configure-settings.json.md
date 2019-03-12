@@ -140,6 +140,7 @@ This module is responsinle for JackKnife information storage and inspection
     * **CanKickUsers** - HR user can delete member auth
     * **CanMoveToSpies** - HR user can move dumped members to spies
     * **CanSearchMail** - HR user can search mail
+    * **CanRestoreDumped** - HR user can restore dumped members
     * **CanInspectAuthedUsers** - HR user can inspect authed members
     * **CanInspectAwaitingUsers** - HR user can inspect awaiting members
     * **CanInspectDumpedUsers** - HR user can inspect dumped members
