@@ -3,7 +3,7 @@
 
 Keep in mind the following notes:
 * To relay messages you have to run **TED_ChatRelay** console app on a machine (or several machines) with running EVE Online client to be able to parse and transmit new chat messages.
-* The transmition process has very basic security so be aware when you share your **relay codes** to other people whom provide message feed
+* The transmition process has very basic security so be aware when you share your **relay codes** to other people who provide message feed
 
 ### Setup
 
