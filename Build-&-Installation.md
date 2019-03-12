@@ -31,16 +31,14 @@ The configuration file setup can be tricky but we have **config editor** app sup
 2. Get source code and prepare the package using the following commands as an example:
   * Download source code from Git: `git clone https://github.com/panthernet/ThunderED`
   * Go to your bot folder: `cd ThunderED/ThunderED`
-  * Create settingsfile from default: `cp settings.def.json settings.json`
-  * Edit settings: `nano settings.json`
-    * Set **DatabaseFile** param to some static location on your machine. Docker creates containers dynamically so DB file will be overwritten on rebuid.
+  * Create settingsfile from default `cp settings.def.json settings.json` and edit it to your needs (or use Windows config editor and copy result file into Linux)
   * Go one folder up `cd ..`
   * Build from source code: `docker build -t thundered .`
-3. Prepare static data directory, for example: **mkdir /opt/thunder** and copy **settings.json** into newly created folder
+3. Prepare static data directory, for example: **mkdir /opt/thunder** and copy **settings.json** into newly created folder. There is also other data which can be stored in static data directory: _simplifiedAuth.txt, shipdata.json, Templates/Messages/*.*. SQLite database file will be created in this folder automatically.
 4. Run bot in the mode you like:
   * In the background: `docker run -d -p 8000:8000 -v /opt/thunder:/app/ThunderED/Data thundered:latest`
   * Debug: `docker run -p 8000:8000 -v /opt/thunder:/app/ThunderED/Data thundered:latest`
 
 **WARNING: If you use Digital Ocean hosting please use search on #general channel on our Discord to solve possible IP/Port issues. In short: with DO you should add firewall rule to accept port 8000 as all ports there are closed by default.**
 
-Note: bot exe folder with the Logs should be in `var/lib/docker/overlay2/GUID/diff/app/ThunderED` where GUID is random name. Sort folders by  timestamp and search the most recent.
+**Note**: Logs directory will also be located in static data directory (e.g. /opt/thunder)
