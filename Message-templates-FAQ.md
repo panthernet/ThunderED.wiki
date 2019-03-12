@@ -4,7 +4,7 @@
 Default example template files are stored in **/Templates/Messages/default** folder with the **def.** prefix. They contain working templates you can use to start building your own.
 
 Here are some basic rules you must follow in order to start using templated messages
-1. Copy default template file into the /Templates/Messages directory.
+1. Copy default template file into the /Templates/Messages directory. Linux users must copy them into preconfigured static data directory under the same folder structure: /Templates/Messages
 2. Strip def. prefix from the file by renaming it into something like: **Template.killMailBig.txt**
 3. There are three KM message types available: general, big and radius kills. Each have their own default template file to examine.
 4. Lines started with // symbols are treated as comments and are ignored by processor.
@@ -48,4 +48,4 @@ This command will color our message frame in red ONLY when **{isLoss}** variable
 `#if !{isLoss} .WithColor(0x00ff00)`
 This command will color our message frame in green when it is not a loss KM but kill actually.
 
-So to summarize this: if line starts with **#if** followed by some **{variable}** it means that conseqent command will be processed or not processed based on variable internal value.
+So to summarize this: if line starts with **#if** followed by some **{variable}** it means that conseqent command will be processed or not processed based on variable value at the time of command execution.
