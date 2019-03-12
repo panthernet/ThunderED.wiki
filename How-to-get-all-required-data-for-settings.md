@@ -49,4 +49,6 @@ Switch between your channels to get their IDs from URL.
 2. Find required character, corp, alliance, region or system and look at the browser URL. For example: https://zkillboard.com/alliance/99004333/
 where 99004333 is your ID
 
+**Note**: if character/corp has no ZKB profile search it on http://www.evewho.com and click ZKB link from there. You will be redirected on empty ZKB page but will have valid ID in URL anyway.
+
 Go to [Configure settings.json](https://github.com/panthernet/ThunderED/wiki/Configure-settings.json)
