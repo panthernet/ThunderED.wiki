@@ -1,4 +1,4 @@
-### Updated according to bot version 1.3.2
+### Updated according to bot version 1.3.4
 
 **HEY THERE!** We have a **CONFIG EDITOR** for this job. It might not be the best thing ever but will help you to understand settings and avoid errors. Tooltips and validation at hand! Check the latest bot release for a zip file.
 
@@ -7,7 +7,7 @@ Okay the most difficult part of the setup is correct settings configuration. Her
 [Check this page](https://github.com/panthernet/ThunderED/wiki/How-to-get-all-required-data-for-settings) to find out how to obtain all required IDs.
 
 SOME BASIC RULES
-* Group names must be unique within one host
+* Group names must be unique within one host list
 * Use https://jsonformatter.org/ to validate your config in case you've made a mistake while editing
 * All parameters deleted from the file will be set to default values automatically. Feel free to clean up your config file if you wish. Though consider leaving vital params filled with correct values.
 
@@ -55,6 +55,7 @@ Contains general bot settings
 * **zkillLiveFeedRedisqID** - optional ZKill RedisQ queue name to fetch kills from. Could be any text value but make sure it is not simple and is quite unique. NOT USED if you use WebSockets mode.
 * **timeFormat** - preferred time format
 * **shortTimeFormat** - preferred short time format
+* **dateFormat** - preferred date format
 * **welcomeMessage** - display welcome message with authentication offer to all new users joining your Discord group hallway
 * **cachePurgeInterval** - time interval in minutes to purge all outdated cache
 * **memoryUsageLimitMb** - memory usage limit in Mb. If app reaches that limit it will try to free some memory.
@@ -112,11 +113,13 @@ This module is responsible for different routines not included in other modules 
 
 ### "StatsModule" section
 * **EnableStatsCommand** - enable !stats command
+* **RatingModeChannelId** - numeric DIscord channel ID for rating posts. If set will auto-post daily rating in this channel with all groups marked by **IncludeInRating** param.
 * **DailyStatsGroups** - groups for daily stats posts
   * **GroupName** - group name
     * **DailyStatsChannel** - numeric Discord channel ID to post message
     * **DailyStatsCorp** - numeric EVE corporation ID (exclusive with DailyStatsAlliance)
     * **DailyStatsAlliance** - numeric EVE alliance ID (exclusive with DailyStatsCorp)
+    * **IncludeInRating** - include this group in rating info post
 
 ### "hrmModule" section
 This module is responsinle for JackKnife information storage and inspection
@@ -132,6 +135,7 @@ This module is responsinle for JackKnife information storage and inspection
     * **IsDumpedUsersVisible** - control visibility of dumped members section
     * **IsAuthedUsersVisible** - control visibility of authed members section
     * **IsSpyUsersVisible** - control visibility of spy members section
+    * **IsAltUsersVisible** - control visibility of alt members section
     * **CanSearchMail** - HR user can search mail
     * **CanKickUsers** - HR user can delete member auth
     * **CanMoveToSpies** - HR user can move dumped members to spies
@@ -140,6 +144,7 @@ This module is responsinle for JackKnife information storage and inspection
     * **CanInspectAwaitingUsers** - HR user can inspect awaiting members
     * **CanInspectDumpedUsers** - HR user can inspect dumped members
     * **CanInspectSpyUsers** - HR user can inspect spy members
+    * **CanInspectAltUsers** - HR user can inspect alt members
 * **AuthTimeoutInMinutes** - web session timeout value
 * **TableEntriesPerPage** - default number of entries per inspection page
 * **TableSkillEntriesPerPage** - number of character skills per page. Default: 20
@@ -186,16 +191,20 @@ This module brings Timers web-page with the SSO auth and filterable read/edit ac
     * **CharacterIDs** - list of numeric characterID values
     * **CorporationIDs** - list of numeric corporation ID values
 
+### "CommandsConfig" section
+Contains settings for various bot commands
+* **EnableCapsCommand** - enable !caps command
+* **CapsCommandDiscordRoles** - restrict !caps command to the following Discord roles. Empty by default, allowed to everyone.
+* **CapsCommandDiscordChannels** - restrict !caps command to the following Discord channels. Empty by default, allowed everywhere.
+
 ### "webServerModule" section
 Contains setings for the built-in web-server
 
 * **discordUrl** - Discord group invitation url
 * **ccpAppClientId** - (REQUIRED) text client ID from the CCP application
 * **ccpAppSecret** - (REQUIRED) text client code from the CCP application
-* **webListenIP** - (REQUIRED) text IP address or URL which the bot will use to listen for connections. Usually it is a **LOCAL IP** address of your server. If server have direct access to the internet then this address could be **EXTERNAL IP** (visible from internet) and equal to the one specified in **webExternalIP**.
-* **webListenPort** - (REQUIRED) numeric port value
-* **webExternalIP** - (REQUIRED) text **EXTERNAL IP** address or URL of the server machine which is used to receive connections from the internet
-* **webExternalPort** - (REQUIRED) numeric port value for external IP
+* **webExternalIP** - (REQUIRED) text **EXTERNAL IP** address or domian name of the server machine which is used to receive connections from the internet
+* **webExternalPort** - (REQUIRED) numeric port value for external IP. Set the one which is not used by your OS and opened for interactions (like 8080).
 
 ### "radiusKillFeedModule" section
 Contains settings for radiusKillFeedModule module. This module uses ZKill RedisQ to fetch live killmails as they're happening in EVE and filter it by specified radius around selected systems.
@@ -269,6 +278,9 @@ This section contains settings for authentication process of *moduleAuthWeb* and
     * **CustomButtonText** - the text on a web button corresponding to this auth group
     * **DefaultMention** - default Discord mention upon successful auth
     * **SkipDiscordAuthPage** - skip Discord auth code but store ESI token for further examination
+    * **UseStrictAuthenticationMode** - don't search for additional filters upon first auth filter match. When false (default) will search through all available filters within a group.
+    * **ExcludeFromOneButtonMode** - when **UseOneAuthButton** mode is **true** this group will have separate auth button and will not be searched when registering using one-button mode.
+    * **BindToMainCharacter** - when **true** enables this group to act as an alt binding group when user select already authed main character first and then auth with an alt. Alt characters are available for inspection in HR module.
 
     * **StandingsAuth** - enables [standing-based auth](https://github.com/panthernet/ThunderED/wiki/Advanced-Web-Auth-and-JackKnife-utility) when specified
       * **CharacterIDs** - list of numeric character IDs authorized to feed standings data
