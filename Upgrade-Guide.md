@@ -1,0 +1,26 @@
+## Linux
+Make sure you've set up static `Data` folder correctly as mentioned in [Installation Guide](https://github.com/panthernet/ThunderED/wiki/Build-&-Installation). This way you ensure that all sensitive data is untouched between software updates.
+
+**TIP 1**: If you have customized language files consider specifying `"LanguageFilesFolder": "Data\Languages"` to store language files in static `Data` folder.
+
+### Linux upgrade steps
+1. Backup `Languages` folder where your ThunderED src is located if you don't follow **TIP 1** mentioned above.
+2. Update source code.
+  a. Download source code from Git if you use Docker: `git clone https://github.com/panthernet/ThunderED`
+  b. Download [Latest Release](https://github.com/panthernet/ThunderED/releases) if you use Releases and unpack in the bot folder
+3. Update language files in your bot src or `Data` directory depending on where you store them. They're located in `Languages` sub-directory.
+  - Language files always contain new entries in the end of the files
+4. Update `settings.json` in `Data` directory. Read [Latest Release Notes](https://github.com/panthernet/ThunderED/blob/master/version.txt) for changes.
+5. Build from source code if you use Docker: `docker build -t thundered .` or skip this step if you use Releases.
+6. Run the bot.
+
+## Windows
+
+### Windows upgrade steps
+1. Backup `Languages` folder where your ThunderED installation is located if you don't follow **TIP 1** mentioned above.
+2. Download [Latest Release](https://github.com/panthernet/ThunderED/releases) and unpack in the bot folder
+3. Update language files in your bot installation directory or `LanguageFilesFolder` directory depending on where you store them. They're located in `Languages` sub-directory.
+  - Language files always contain new entries in the end of the files
+4. Update `settings.json`. Read [Latest Release Notes](https://github.com/panthernet/ThunderED/blob/master/version.txt) for changes.
+5. Run the bot.
+
