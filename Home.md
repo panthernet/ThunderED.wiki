@@ -8,7 +8,7 @@
 * [How to get all required data for settings](https://github.com/panthernet/ThunderED/wiki/How-to-get-all-required-data-for-settings)
 * [Configure settings.json](https://github.com/panthernet/ThunderED/wiki/Configure-settings.json)
 * [Advanced Web Auth and JackKnife utility](https://github.com/panthernet/ThunderED/wiki/Advanced-Web-Auth-and-JackKnife-utility)
-* [Upgrade Guide](https://github.com/panthernet/ThunderED/wiki/Upgrade-Guide)
+* [Update Guide](https://github.com/panthernet/ThunderED/wiki/Update-Guide)
 
 ### Modules Setup
 * [Notifications Feed](https://github.com/panthernet/ThunderED/wiki/Notifications-setup)
