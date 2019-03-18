@@ -10,9 +10,9 @@ Read below for the detailed explanation.
 
 ## Discord IDs
 ### Channel and guild identifiers
-**NEW METHOD for channels**
+**NEW METHOD**
 1. Enable Developer Mode on Desktop Client: https://discordia.me/developer-mode
-2. Right click on any channel and select **Copy ID** to copy the ID into clipboard. Then you can paste it into config.
+2. Right click on any channel or group icon and select **Copy ID** to copy the ID into clipboard. Then you can paste it into config.
 
 General method:
 1. Go to [Discord web site](https://discordapp.com/) and login into your group (or create new one)
