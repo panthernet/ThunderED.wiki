@@ -1,6 +1,6 @@
 ### Updated according to bot version 1.3.4
 
-You can compile .NET core source code to self-sufficient application for many different platforms or use precompiled versions supplied with each app release on GitHub. NO additional software dependencies are required.
+You can use precompiled version supplied with [app release on GitHub](https://github.com/panthernet/ThunderED/releases) which do not require any 3rd party software and can be run out of the box. You can also manually compile .NET core source code to self-sufficient application for many different platforms if you like.
 
 The configuration file setup can be tricky but we have **config editor** app supplied with each release. Go to [How to get all required data for settings](https://github.com/panthernet/ThunderED/wiki/How-to-get-all-required-data-for-settings) page to find out what settings you have to set.
 
