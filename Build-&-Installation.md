@@ -20,7 +20,7 @@ The configuration file setup can be tricky but we have **config editor** app sup
 4. Copy results from the **ThunderED\bin\Release\netcoreappX.X** folder to your designated server.
 
 5. (Optional) Obtain static IP or domain name for your server or web authentication will not work as CCP app requires static callback address available from the internet to send auth data.
-6. Create and setup **settings.json** config file based on the **settings.def.json** file included in the package. You can use **config editor** for this (mentioned above).
+6. Create and setup **settings.json** config file based on the **settings.def.json** file included in the package. You can use **config editor** for this (mentioned above). [Read description of different config parameters](https://github.com/panthernet/ThunderED/wiki/Configure-settings.json)
 7. Run ThunderED.exe
 
 ### Linux Installation Process
@@ -31,7 +31,7 @@ The configuration file setup can be tricky but we have **config editor** app sup
 2. Get source code and prepare the package using the following commands as an example:
   * Download source code from Git: `git clone https://github.com/panthernet/ThunderED`
   * Go to your bot folder: `cd ThunderED/ThunderED`
-  * Create settingsfile from default `cp settings.def.json settings.json` and edit it to your needs (or use Windows config editor and copy result file into Linux)
+  * Create settingsfile from default `cp settings.def.json settings.json` and edit it to your needs (or use Windows config editor and copy result file into Linux). [Read description of different config parameters](https://github.com/panthernet/ThunderED/wiki/Configure-settings.json)
   * Go one folder up `cd ..`
   * Build from source code: `docker build -t thundered .`
 3. Prepare static data directory, for example: **mkdir /opt/thunder** and copy **settings.json** into newly created folder. There is also other data which can be stored in static data directory: _simplifiedAuth.txt, shipdata.json, Templates/Messages/*.*. SQLite database file will be created in this folder automatically.
