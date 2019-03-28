@@ -5,6 +5,9 @@ This behavior means that bot app can't initialize built-in web server using the 
 
 WARNING: If you use Digital Ocean hosting please use search on #general channel on our Discord to solve possible IP/Port issues. In short: with DO you should add firewall rule to accept port 8000 as all ports there are closed by default.
 
+### CPU load is very high when bot is running in a background (service)
+Set `"RunAsServiceCompatibility": true` in config file. This will disable all implemented console interactions and should lessen the CPU load.
+
 ### Console log displays some error messages colored in RED
 Contact me on Discord or create new issue on GitHub and we will get it sorted out and fixed!
 
