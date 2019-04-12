@@ -34,7 +34,7 @@ The configuration file setup can be tricky but we have **config editor** app sup
   * Create settingsfile from default `cp settings.def.json settings.json` and edit it to your needs (or use Windows config editor and copy result file into Linux). [Read description of different config parameters](https://github.com/panthernet/ThunderED/wiki/Configure-settings.json)
   * Go one folder up `cd ..`
   * Build from source code: `docker build -t thundered .`
-3. Prepare static data directory, for example: **mkdir /opt/thunder** and copy **settings.json** into newly created folder. There is also other data which can be stored in static data directory: _simplifiedAuth.txt, shipdata.json, Templates/Messages/*.*. SQLite database file will be created in this folder automatically.
+3. Prepare static data directory, for example: **mkdir /opt/thunder** and copy **settings.json** into newly created folder. There is also other data which will be stored in static data directory: _simplifiedAuth.txt, shipdata.json, Templates/Messages/*.* and Logs directory. SQLite database file named `edb.db` will be created in this folder automatically if you use it (default). You can also move `Languages` folder into static directory just make sure you set `"LanguageFilesFolder": "Data\Languages"` in config file.
 4. Run bot in the mode you like:
   * In the background: `docker run -d -p 8000:8000 -v /opt/thunder:/app/ThunderED/Data thundered:latest`
   * Debug: `docker run -p 8000:8000 -v /opt/thunder:/app/ThunderED/Data thundered:latest`
