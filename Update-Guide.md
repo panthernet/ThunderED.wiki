@@ -8,7 +8,7 @@ Make sure you've set up static `Data` folder correctly as mentioned in [Installa
 2. Backup `edb.db` database file if you use SQLite DB (default).
 3. Update source code. You have two options here.
 -
-  1.  Download source code from Git if you use Docker: `git clone https://github.com/panthernet/ThunderED`
+  1.  Download source code from Git if you use Docker: `git pull https://github.com/panthernet/ThunderED`
   2.  Download [Latest Release](https://github.com/panthernet/ThunderED/releases) if you use Releases and unpack in the bot folder
 4. Update language files in your bot src or `Data` directory depending on where you store them. They're located in `Languages` sub-directory. Language files always contain new entries in the end of the files
 5. Update `settings.json` in `Data` directory. Read [Latest Release Notes](https://github.com/panthernet/ThunderED/blob/master/version.txt) for changes and look for new parameters.
