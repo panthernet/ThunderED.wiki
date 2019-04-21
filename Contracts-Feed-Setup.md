@@ -17,3 +17,7 @@ if you want to also post redirected message to default contract feed channel set
 ### Simplified message stream
 Set `"ShowOnlyBasicDetails": true` to display messages in a short format including Issuer, Recepient, Contract Type and Status. 
 ![](http://joxi.ru/VrwV9Lgf7oK4oA.jpg)
+
+### Click in Discord - open in game client
+Set `"ShowIngameOpen": true` to display a clickable link in the contract message. When you click it you will have to authenticate under the character you want contract to be displayed for. This process won't store any data or ESI permissions and will grant single-use-only permission to open contract window in game client.
+
