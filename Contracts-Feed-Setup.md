@@ -1,3 +1,5 @@
+
+
 **WARNING: Due to CCP restrictions citadel names can only be resolved if the feeding character or his corporation is added to the citadel ACL (access list).**
 
 General rules to follow:
@@ -10,3 +12,7 @@ General rules to follow:
 You can set `"RedirectByIdInDescription": true` in a filter to enable bot to parse contract description text for Discord ID. For example if contract title is ID or ends with ID like `327501446738083843` or `Example desc text 327501446738083843` then bot will get it and try to find corresponding Discord user. If user has been found he will receive private message with contract feed.
 
 if you want to also post redirected message to default contract feed channel set `"PostToChannelIfRedirected":  true`.
+
+### Simplified message stream
+Set `"ShowOnlyBasicDetails": true` to display messages in a short format including Issuer, Recepient, Contract Type and Status. 
+![](http://joxi.ru/VrwV9Lgf7oK4oA.jpg)
