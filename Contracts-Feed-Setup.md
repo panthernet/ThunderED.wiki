@@ -4,3 +4,9 @@ General rules to follow:
 * Character IDs should be unique betweeen the groups as contracts are parsed once per character
 * Prefer using Filters over creating new Groups for best performance
 * Enable at least **moduleWebServer** and **ModuleContractNotifications** modules to enable contract feeding
+
+## Features
+### Redirect contract messages to different users
+You can set `"RedirectByIdInDescription": true` in a filter to enable bot to parse contract description text for Discord ID. For example if contract title is ID or ends with ID like `327501446738083843` or `Example desc text 327501446738083843` then bot will get it and try to find corresponding Discord user. If user has been found he will receive private message with contract feed.
+
+if you want to also post redirected message to default contract feed channel set `"PostToChannelIfRedirected":  true`.
