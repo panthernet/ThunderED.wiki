@@ -1,4 +1,4 @@
-
+### **Updated according to bot version 1.3.8**
 
 **WARNING: Due to CCP restrictions citadel names can only be resolved if the feeding character or his corporation is added to the citadel ACL (access list).**
 
