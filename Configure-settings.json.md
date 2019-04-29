@@ -6,10 +6,11 @@ Okay the most difficult part of the setup is correct settings configuration. Her
 
 [Check this page](https://github.com/panthernet/ThunderED/wiki/How-to-get-all-required-data-for-settings) to find out how to obtain all required IDs.
 
-SOME BASIC RULES
+### SOME BASIC RULES
 * Group names must be unique within one host list
 * Use https://jsonformatter.org/ to validate your config in case you've made a mistake while editing
 * All parameters deleted from the file will be set to default values automatically. Feel free to clean up your config file if you wish. Though consider leaving vital params filled with correct values.
+* *Entities params - accepts both names and numeric ID values. If these params are responsible for authentication you must specify special prefixes for corp and alliance names like: "c: Corporation Name" and "a:Alliance Names". Character names are processed when no prefix is specified. You can distinct these fields in FAQ by **ENT** marks.
 
 ### "config" section
 Contains general bot settings
@@ -183,14 +184,12 @@ This module brings Timers web-page with the SSO auth and filterable read/edit ac
 * **DefaultMention** - default Discord mention
 * **accessList** - list of entities which has view access to the timers page
   * **group1** - group name
-    * **AllianceIDs** - list of numeric alliance ID values
-    * **CharacterIDs** - list of numeric characterID values
-    * **CorporationIDs** - list of numeric corporation ID values
+    * **FilterEntities** - (**ENT**) list of anmes and numeric ID values corresponding to character, corporation or alliance.
+    * **FilterDiscordRoles** - list of text Discord role names
 * **editList** - list of entities which has edit access on the timers page
   * **group1** - group name
-    * **AllianceIDs** - list of numeric alliance ID values
-    * **CharacterIDs** - list of numeric characterID values
-    * **CorporationIDs** - list of numeric corporation ID values
+    * **FilterEntities** - (**ENT**) list of anmes and numeric ID values corresponding to character, corporation or alliance.
+    * **FilterDiscordRoles** - list of text Discord role names
 
 ### "CommandsConfig" section
 Contains settings for various bot commands
