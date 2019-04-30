@@ -21,7 +21,7 @@ Related options in config file:
 ![Web Auth Page](http://joxi.ru/1A55agNCD4EEBA.jpg)
 
 ## Live Kill Feeds from ZKB
-Use common or radius live kill feed based on customized filters.
+Use common or radius live kill feed based on customized filters to display killmails you want. Track big kills, pve, pve or solo kills.
 
 Features:
 * Feed kills into several channels by different criterias
