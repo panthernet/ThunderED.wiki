@@ -8,7 +8,7 @@ Most of the `Group` params should be self explanatory but let's highlight some o
 * `MessageTemplateFileName` - leave empty to use default or specify name of the file (ex. `template.txt`) from the `Data/Templates/Messages` folder (`Templates/Messages` on Windows).
 
 ## Filters
-**WARNING!** Adding leading `-` sign to any entity name or ID will mark it as `excluded` under the `Inclusive` mode, THis will allow to fiter out specific entities (systems, corps, types etc.)
+**WARNING!** Adding leading `-` sign to any entity name or ID will mark it as `excluded` under the `Inclusive` mode, THis will allow to fiter out specific entities (systems, corps, types etc.) For example `"LocationEntities": ["-Jita"],` list should allow any system except `Jita`.
 
 * `Inclusive` - filters can be inclusive or exlusive. The former will require KM to match specified criteria while the latter will require KM to not match it.
 * `AllMustMatch` - Do not affect `exclusive` filters (when `Inclusive = false`). If set to `true` then KM must match all criteria specified otherwise just any.
