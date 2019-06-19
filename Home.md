@@ -14,6 +14,7 @@
 * [Notifications Feed](https://github.com/panthernet/ThunderED/wiki/Notifications-setup)
 * [Mail Feed](https://github.com/panthernet/ThunderED/wiki/Mail-Setup)
 * [Contracts Feed](https://github.com/panthernet/ThunderED/wiki/Contracts-Feed-Setup)
+* [Killmail feed setup](https://github.com/panthernet/ThunderED/wiki/Killmails-Feed)
 * [EVE Chat Relay to Discord channels](https://github.com/panthernet/ThunderED/wiki/EVE-Chat-Relay-to-Discord-channels)
 
 ### Other
