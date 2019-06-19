@@ -13,8 +13,8 @@ Most of the `Group` params should be self explanatory but let's highlight some o
 * `Inclusive` - filters can be inclusive or exlusive. The former will require KM to match specified criteria while the latter will require KM to not match it.
 * `AllMustMatch` - Do not affect `exclusive` filters (when `Inclusive = false`). If set to `true` then KM must match all criteria specified otherwise just any.
 * `ShipEntities` - list of destroyed types which can contain both ID and Name. Example: `"ShipEntities": [2323, "Ibis", "Sotiyo"]`
-* `VictimEntities` - list of members which are the victims in KM. Can contain both ID and Name but require special prefixes for alliance and corporation names/tickers. Example: `"VictimEntities": ["a:Snuffed Out", "c:Perkone", "Tau AD", 93045950]`
-* `AttackerEntities` - list of members which are the attackers in KM. Can contain both ID and Name but require special prefixes for alliance and corporation names/tickers. Example: `"VictimEntities": ["a:Snuffed Out", "c:Perkone", "Tau AD", 93045950]`
+* `VictimEntities` - list of members which are the victims in KM. Can contain both ID and Name but require special prefixes for alliance and corporation names/tickers. Example: `"VictimEntities": ["-a:Snuffed Out", "c:Perkone", "Tau AD", 93045950]`
+* `AttackerEntities` - list of members which are the attackers in KM. Can contain both ID and Name but require special prefixes for alliance and corporation names/tickers. Example: `"VictimEntities": ["-a:Snuffed Out", "c:Perkone", "Tau AD", -93045950]`
 * `LocationEntities` - list of locations where KM can be generated. Can contain both ID and Name of system, constellation or region. No special prefixes required. Example: `"LocationEntities": ["Jita", "Black Rise", 30005304]`
 * `Radius` - Default value is 0. Filter is treated as `radius` when it is greater than 0. Every system in `LocationEntities` will be a subject to radius calculations. Constellations and regions will be ignored.
 * `DiscordChannels` - empty by default. Will override group `DiscordChannels` value and redirect KM feed for a filter when specified.
