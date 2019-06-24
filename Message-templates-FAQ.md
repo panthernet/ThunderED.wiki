@@ -6,7 +6,7 @@ Default example template files are stored in **/Templates/Messages/default** fol
 Here are some basic rules you must follow in order to start using templated messages
 1. Copy default template file into the /Templates/Messages directory. Linux users must copy them into preconfigured static data directory under the same folder structure: /Templates/Messages
 2. Strip def. prefix from the file by renaming it into something like: **Template.killMailBig.txt**
-3. There are three KM message types available: general, big and radius kills. Each have their own default template file to examine.
+3. There are three KM message types available: general, big and radius kills. Each have their own default template file to examine. EDIT: We now support custom templates for each feed group!
 4. Lines started with // symbols are treated as comments and are ignored by processor.
 5. Each default template file contains a set of variables you can use in your template. All of them are presented at the beggining of the file in commented lines. All variables must be specified within curved brackets, for ex. **{shipID}**.
 
