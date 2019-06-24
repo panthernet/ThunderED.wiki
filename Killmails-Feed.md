@@ -1,5 +1,8 @@
 # LiveKillFeedModule
 
+To feed Abyssal loss KMs from the environment set `ShipEntities` to `[47465]`.
+To feed all abyssal KMs set `LocationEntities` to `[12000001,12000002,12000003,12000004,12000005]`
+
 * `StopOnFirstGroupMatch` - do not process KM in other groups if it has been successfuly processed in any of them. Setting it to `false` will transfer KM to the next group for processing (if any).
 
 ## Groups
