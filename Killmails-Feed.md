@@ -14,7 +14,7 @@ Most of the `Group` params should be self explanatory but let's highlight some o
 **WARNING!** Adding leading `-` sign to any entity name or ID will mark it as `excluded`. This will allow to filter out specific entities (systems, corps, types etc.) For example `"LocationEntities": ["-Jita"],` list should allow any system except `Jita` in `Inclusive` mode.
 
 * `Inclusive` - filters can be inclusive or exlusive. The former will require KM to match specified criteria while the latter will require KM to not match it.
-* `AllMustMatch` - Do not affect `exclusive` filters. If set to `true` then KM must match all criteria specified otherwise just any.
+* `AllMustMatch` - Do not affect `exclusive` filters. If set to `true` then KM must match all criteria specified otherwise just any. Do not affect `Radius` system kills, only region and constellation.
 * `ShipEntities` - list of victim ship types which can contain both ID and Name. Example: `"ShipEntities": [2323, "Ibis", "Sotiyo"]`
 * `VictimEntities` - list of members which are the victims in KM. Can contain both ID and Name but require special prefixes for alliance and corporation names/tickers. Example: `"VictimEntities": ["-a:Snuffed Out", "c:Perkone", "Tau AD", 93045950]`
 * `AttackerEntities` - list of members which are the attackers in KM. Can contain both ID and Name but require special prefixes for alliance and corporation names/tickers. Example: `"VictimEntities": ["-a:Snuffed Out", "c:Perkone", "Tau AD", -93045950]`
