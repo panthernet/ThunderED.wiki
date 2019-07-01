@@ -52,6 +52,14 @@ To enable guest mode just leave **AllowedCorporations** and **AllowedAlliances**
 Set **BindToMainCharacter** to **true** for a group with empty **Allowed*** params. This will force this group to act as an alt binding group which will have separate auth button and registration process.
 In this mode you can bind alt characters with custom ESI permissions to the already authed main characters. Alt characters are dependant from the main character i.e. will be deleted if main character auth is deleted. They can be inspected in HR module and will be a subject for a subset of some Discord commands.
 
+### MODE 7 - Auth by corp titles
+Add entries to `Titles` list in the `AllowedMembers` group for this mode to activate. Look for `Mode7_AuthByTitles` in default config file.
+Several rules:
+* Titles auth is only enabled when `Titles` property within `AllowedMembers` group is not empty
+* Auth group must fetch `esi-characters.read_titles.v1` ESI permission from users
+* `DiscordRoles` property from `AllowedMembers` will be ignored
+* Corp directors will not be authenticated as they don't have corp titles
+
 ### SIMPLIFIED Auth Mode
 This is not a standalone auth mode but rather an extension to any auth group predefined in **settings.json** file. It allows you to simplify auth management process when you have to add/remove entities from auth groups a lot.
 
