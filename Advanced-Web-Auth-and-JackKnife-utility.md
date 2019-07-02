@@ -11,6 +11,7 @@ There are following topics available in this article:
 * MODE4: General or preliminary auth using character Standings system.
 * MODE5: Guest mode with/without ESI permissions
 * MODE6: Alt characters auth mode - bind alt chars to your main without Discord auth
+* MODE7: Auth by corp titles
 * SIMPLIFIED Auth Mode - fast and effective auth management
 * GENERAL TIPS
 * JackKnife utility setup
