@@ -15,6 +15,8 @@ There are following topics available in this article:
 * GENERAL TIPS
 * JackKnife utility setup
 
+**NOTE**: Groups order matters! Auth check will run from top to bottom.
+
 Scroll down to know more information.
 
 ### MODE1 - General Auth
