@@ -66,6 +66,8 @@ Several rules:
 ### SIMPLIFIED Auth Mode
 This is not a standalone auth mode but rather an extension to any auth group predefined in **settings.json** file. It allows you to simplify auth management process when you have to add/remove entities from auth groups a lot.
 
+**NOTE**: We have web editor available for this file in WebConfigEditor module.
+
 Take a look at the **_simplifiedAuth.def.txt** file which is supplied with the bot release. Rename it to **_simplifiedAuth.txt** and place into the static data folder where your **settings.json** file reside. 
 Each entry in this file corresponds to separate corp/alliance declared by its name rather than ID. Let's take an example:
 `Goonswarm Federation|GuestAuthGroup|GuestRole,TempRole`
