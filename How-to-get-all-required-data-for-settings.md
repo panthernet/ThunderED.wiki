@@ -45,7 +45,7 @@ Switch between your channels to get their IDs from URL.
 3. Add new application
   * Select **Authentication & API Access** connection type
   * Select required ESI permissions. Note that it is adviced to select **everything** as these permissions don't expose anything on their own and just means that your app is allowed to work with them.
-  * Enter callback url identical to the external IP and Port in settings.json file like: http://127.0.0.1:3000/callback.php . Don't forget to strictly specify **callback.php** file endpoint. You can do it later when you setup your bot instance and find out what external address/port you will use.
+  * Enter callback url identical to the external IP and Port in settings.json file like: `http://127.0.0.1:3000/callback` . Don't forget to strictly specify `callback` file endpoint. You can do it later when you setup your bot instance and find out what external address/port you will use.
 4. Remember **Client ID** and **Secret Key** from apps main page (will be put into settings.json)
 
 ## EVE IDs
