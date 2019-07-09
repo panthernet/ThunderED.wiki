@@ -29,21 +29,21 @@ The configuration file setup can be tricky but we have **config editor** app sup
 * Download docker-compose: `sudo curl -L https://github.com/docker/compose/releases/download/1.21.2/docker-compose-$(uname -s)-$(uname -m) -o /usr/local/bin/docker-compose`
 * Make docker-compose executable: `chmod +x /usr/local/bin/docker-compose`
 2. Build from source code or install pre-compiled version
-  2.a. Get source code and prepare the package using the following commands as an example:
-  * Download source code from Git: `git clone https://github.com/panthernet/ThunderED`
-  * Go to your bot folder: `cd ThunderED/ThunderED`
-  * Create settingsfile from default `cp settings.def.json settings.json` and edit it to your needs (or use Windows config editor and copy result file into Linux). [Read description of different config parameters](https://github.com/panthernet/ThunderED/wiki/Configure-settings.json)
-  * Go one folder up `cd ..`
-  * Build from source code: `docker build -t thundered .`
-  * Your docker container name will be: `thundered:latest`
-  2.b. Pull latest pre-compiled version
-  * Run `docker pull panthernet/thundered`
-  * Your docker container name will be: `panthernet/thundered:latest`
+  * 2A. Get source code and prepare the package using the following commands as an example:
+    * Download source code from Git: `git clone https://github.com/panthernet/ThunderED`
+    * Go to your bot folder: `cd ThunderED/ThunderED`
+    * Create settingsfile from default `cp settings.def.json settings.json` and edit it to your needs (or use Windows config editor and copy result file into Linux). [Read description of different config parameters](https://github.com/panthernet/ThunderED/wiki/Configure-settings.json)
+    * Go one folder up `cd ..`
+    * Build from source code: `docker build -t thundered .`
+    * Your docker container name will be: `thundered:latest`
+  * 2B. Pull latest pre-compiled version
+    * Run `docker pull panthernet/thundered`
+    * Your docker container name will be: `panthernet/thundered:latest`
 3. Prepare static data directory, for example: **mkdir /opt/thunder** and copy **settings.json** into newly created folder. Static directory will be used to store sensitive data which might need to persist between updates or easily accessed by bot admin. This data includes: **settings.json**, **edb.db**, **_simplifiedAuth.txt**, **shipdata.json**, **Templates/Messages/\*.\*** and **Logs** directory. Database file named `edb.db` will be created in this folder automatically if you use SQLite database (default). You can also move `Languages` folder into static directory in case you want to edit them manually. Just make sure you set `"LanguageFilesFolder": "Data\Languages"` in config file. The bot will use **only** mentioned files from static data folder. All other files will be used from bot Docker container location.
 4. Run bot in the mode you like:
   * In the background: `docker run -d -p 8000:8000 -v /opt/thunder:/app/ThunderED/Data CONTAINER_NAME`
   * Debug: `docker run -p 8000:8000 -v /opt/thunder:/app/ThunderED/Data CONTAINER_NAME`
-  * CONTAINER_NAME - name of the container from either 2.a. or 2.b. section
+  * CONTAINER_NAME - name of the container from either 2A. or 2B. section
 
 **WARNING: If you use Digital Ocean hosting please use search on #general channel on our Discord to solve possible IP/Port issues. In short: with DO you should add firewall rule to accept port 8000 as all ports there are closed by default.**
 
