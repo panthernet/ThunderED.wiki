@@ -1,4 +1,4 @@
-### Updated according to bot version 1.3.4
+### Updated according to bot version 1.4.1
 
 You can use precompiled version supplied with [app release on GitHub](https://github.com/panthernet/ThunderED/releases) which do not require any 3rd party software and can be run out of the box. You can also manually compile .NET core source code to self-sufficient application for many different platforms if you like.
 
