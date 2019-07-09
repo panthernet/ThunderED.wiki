@@ -13,3 +13,5 @@ Type them in discord channel and send as a message
 * !sys - system command which incorporates other commands
   * cleartable - clears database table specified by name
 * !rngroup - rename auth groups in member entries inside database. Useful if group name has been changed in config file.
+
+test
