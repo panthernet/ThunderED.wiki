@@ -36,7 +36,7 @@ The configuration file setup can be tricky but we have **config editor** app sup
     * Go one folder up `cd ..`
     * Build from source code: `docker build -t thundered .`
     * Your docker container name will be: `thundered:latest`
-  * 2B. Pull latest pre-compiled version
+  * 2B. Pull latest pre-compiled version. You can also specify release version to grab exact release `docker pull panthernet/thundered:1.4.1`
     * Run `docker pull panthernet/thundered`
     * Your docker container name will be: `panthernet/thundered:latest`
 3. Prepare static data directory, for example: **mkdir /opt/thunder** and copy **settings.json** into newly created folder. Static directory will be used to store sensitive data which might need to persist between updates or easily accessed by bot admin. This data includes: **settings.json**, **edb.db**, **_simplifiedAuth.txt**, **shipdata.json**, **Templates/Messages/\*.\*** and **Logs** directory. Database file named `edb.db` will be created in this folder automatically if you use SQLite database (default). You can also move `Languages` folder into static directory in case you want to edit them manually. Just make sure you set `"LanguageFilesFolder": "Data\Languages"` in config file. The bot will use **only** mentioned files from static data folder. All other files will be used from bot Docker container location.
