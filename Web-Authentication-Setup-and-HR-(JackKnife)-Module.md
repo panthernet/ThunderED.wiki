@@ -27,11 +27,11 @@ Auth checks are controlled by several params. Usually you don't have to change t
 * 2 min is an internal time interval when auth check is fired
 * `AuthTakeNumberOfUsersPerPass` (100 is default) is the maximum number of users checked during each pass
 * `authCheckIntervalMinutes` (60 min default) is the individual user check time interval. If users has been checked more that N minutes ago, he is valid for another check.
-* Using default values we can calculate maximum number of users to be checked per hour : 60/2*100 ~ 3000 users.
+* Using default values we can roughly calculate maximum number of users to be checked per hour : 60/2*100 ~ 3000 users.
 
 
-### MODES LIST
-Following auth modes are covered within this article:
+## TABLE OF CONTENTS
+Following auth modes and features are covered within this article:
 
 * MODE1: General auth with no special permissions
 * MODE2: General auth with special ESI permissions request from applicant. Creates separate auth button on web server.
@@ -40,8 +40,8 @@ Following auth modes are covered within this article:
 * MODE5: Guest mode with/without ESI permissions
 * MODE6: Alt characters auth mode - bind alt chars to your main without Discord auth
 * MODE7: Auth by corp titles
-* SIMPLIFIED Auth Mode - fast and effective auth management
-* GENERAL TIPS
+* SIMPLIFIED AUTH - fast and effective auth management feature
+* GENERAL TIPS FOR ALL MODULES
 * HR module setup
 
 **NOTE**: Groups order matters! Auth check will run from top to bottom.
