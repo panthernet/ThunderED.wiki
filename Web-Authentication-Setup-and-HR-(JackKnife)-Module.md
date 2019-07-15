@@ -74,7 +74,6 @@ Several rules:
 
 ### General Tips!
 * **DO NOT** rename auth groups in config file as it will invalidate authentication for members authed under these groups. If you want to change group name for some reason please refer to !rngroup command: run it, stop the bot, change group name inside the config file and run the bot again.
-* Set **UseOneAuthButton** to **true** to enable one-button auth mode with only one auth button. If authenticating character matches a group with ESI permissions specified he will require to auth one more time to feed ESI permissions (automatically redirected). You can also set **ExcludeFromOneButtonMode** to **true** on a group level to exclude this group from one-button mode.
 * If you want to have custom Discord roles which are not specified in auth groups and not assigned automatically then you have several params to do so:
   * **exemptDiscordRoles**: if member has a role from this list it will not pass authentication at all meaning that this role will persist even if he will leave your corp/alliance. Manage these roles with caution.
   * **ManualAssignmentRoles** are roles which can be assigned to authed members within an auth group and will persist until member authentication is failed (due to leaving corp/alliance). These roles will be stripped when auth check is failed for the assigned member.
@@ -108,10 +107,13 @@ This is not a standalone auth mode but rather an extension to any auth group pre
 Take a look at the **_simplifiedAuth.def.txt** file which is supplied with the bot release. Rename it to **_simplifiedAuth.txt** and place into the static data folder where your **settings.json** file reside. 
 Each entry in this file corresponds to separate corp/alliance declared by its name rather than ID. Let's take an example:
 `Goonswarm Federation|GuestAuthGroup|GuestRole,TempRole`
-All fields in an entry are `|` delimeted and Discord roles are comma delimited. Here is `Goonswarm Federation` stands for entity name, `GuestAuthGroup` is auth group name from your settings file and `GuestRole,TempRole` are Discord role names to assign upon successfull authentication.
+All fields in an entry are `|` delimited and Discord roles are comma delimited. Here is `Goonswarm Federation` stands for entity name, `GuestAuthGroup` is auth group name from your settings file and `GuestRole,TempRole` are Discord role names to assign upon successfull authentication.
 
 All entries specified in this file will be automaticaly injected into existing auth groups upon bot startup/rehash. Basically you have to preconfigure auth groups in **settings.json** file once and use this file to effectively manage authentication process.
 
+### FEATURE - ONE BUTTON MODE
+Set **UseOneAuthButton** to **true** to enable one-button auth mode with only one UI button visible for all groups. If authenticating character matches a group with ESI permissions he will be pronpted to auth one more time in terms to feed requested ESI permissions (automatically redirected). You can also set **ExcludeFromOneButtonMode** to **true** on a group level to exclude this group from one-button mode.
+Groups with `BindToMainCharacter` property set to **true** will be automatically excluded fron one button mode.
 
 ## HR module setup
 Considering the above you can build your own "JackKnife" recruitment process for selected group as following:
