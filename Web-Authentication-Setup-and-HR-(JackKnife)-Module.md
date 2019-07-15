@@ -21,7 +21,8 @@ Following auth modes and features are covered within this article:
 * GENERAL TIPS FOR ALL MODULES
 * FEATURE - CLEANUP
 * FEATURE - GROUP UPGRADES
-* FEATURE - SIMPLIFIED AUTH - fast and efficient file-based auth management
+* FEATURE - SIMPLIFIED AUTH
+* FEATURE - ONE BUTTON MODE
 * HR module setup
 
 **NOTE**: Groups order matters! Auth check will run from top to bottom.
