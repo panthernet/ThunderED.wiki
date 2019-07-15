@@ -18,10 +18,10 @@ Following auth modes and features are covered within this article:
 * MODE5: Guest mode with/without ESI permissions
 * MODE6: Alt characters auth mode - bind alt chars to your main without Discord auth
 * MODE7: Auth by corp titles
-* SIMPLIFIED AUTH - fast and effective auth management feature
 * GENERAL TIPS FOR ALL MODULES
 * FEATURE - CLEANUP
 * FEATURE - GROUP UPGRADES
+* FEATURE - SIMPLIFIED AUTH - fast and efficient file-based auth management
 * HR module setup
 
 **NOTE**: Groups order matters! Auth check will run from top to bottom.
@@ -71,17 +71,6 @@ Several rules:
 * `DiscordRoles` property from `AllowedMembers` will be ignored
 * Corp directors will not be authenticated as they don't have corp titles
 
-### SIMPLIFIED Auth Mode
-This is not a standalone auth mode but rather an extension to any auth group predefined in **settings.json** file. It allows you to simplify auth management process when you have to add/remove entities from auth groups a lot.
-
-**NOTE**: We have web editor available for this feature in `WebConfigEditor` module.
-
-Take a look at the **_simplifiedAuth.def.txt** file which is supplied with the bot release. Rename it to **_simplifiedAuth.txt** and place into the static data folder where your **settings.json** file reside. 
-Each entry in this file corresponds to separate corp/alliance declared by its name rather than ID. Let's take an example:
-`Goonswarm Federation|GuestAuthGroup|GuestRole,TempRole`
-All fields in an entry are `|` delimeted and Discord roles are comma delimited. Here is `Goonswarm Federation` stands for entity name, `GuestAuthGroup` is auth group name from your settings file and `GuestRole,TempRole` are Discord role names to assign upon successfull authentication.
-
-All entries specified in this file will be automaticaly injected into existing auth groups upon bot startup/rehash. Basically you have to preconfigure auth groups in **settings.json** file once and use this file to effectively manage authentication process.
 
 ### General Tips!
 * **DO NOT** rename auth groups in config file as it will invalidate authentication for members authed under these groups. If you want to change group name for some reason please refer to !rngroup command: run it, stop the bot, change group name inside the config file and run the bot again.
@@ -110,6 +99,19 @@ Auth checks are controlled by several params. Usually you don't have to change t
 
 ### FEATURE - GROUP UPGRADES
 Every group has `UpgradeGroupNames` and `DowngradeGroupNames` properties which accepts a list of auth group names. Every character authenticated under the group with these lists filled will also be eligible to pass an additional auth checks. He will pass checks for every group in `UpgradeGroupNames` first. If this check is successful user will change his affilation to corresponding group. If users auth is no longer valid he is eligible to pass auth checks for groups specified in `DowngradeGroupNames` list. Any successful auth will change his affilation to a new group as well.
+
+### FEATURE - SIMPLIFIED AUTH
+This is not a standalone auth mode but rather an extension to any auth group predefined in **settings.json** file. It allows you to simplify auth management process when you have to add/remove entities from auth groups a lot.
+
+**NOTE**: We have web editor available for this feature in `WebConfigEditor` module.
+
+Take a look at the **_simplifiedAuth.def.txt** file which is supplied with the bot release. Rename it to **_simplifiedAuth.txt** and place into the static data folder where your **settings.json** file reside. 
+Each entry in this file corresponds to separate corp/alliance declared by its name rather than ID. Let's take an example:
+`Goonswarm Federation|GuestAuthGroup|GuestRole,TempRole`
+All fields in an entry are `|` delimeted and Discord roles are comma delimited. Here is `Goonswarm Federation` stands for entity name, `GuestAuthGroup` is auth group name from your settings file and `GuestRole,TempRole` are Discord role names to assign upon successfull authentication.
+
+All entries specified in this file will be automaticaly injected into existing auth groups upon bot startup/rehash. Basically you have to preconfigure auth groups in **settings.json** file once and use this file to effectively manage authentication process.
+
 
 ## HR module setup
 Considering the above you can build your own "JackKnife" recruitment process for selected group as following:
