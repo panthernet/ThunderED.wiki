@@ -1,20 +1,34 @@
-**Updated for version 1.4.1**
+**Updated for version 1.4.2**
 
 ### GUIDELINES
-* REUQIREMENTS: Set up built-in web server, enabled and setup modules: `moduleWebServer`, `moduleAuthWeb`, `moduleAuthCheck`
-* Authentication works within `WebAuthModule` and can be set up using the so called `groups` - list entries which you can setup to support different auth modes.
+* REUQIREMENTS: Configured built-in web server, enabled and configured modules: `moduleWebServer`, `moduleAuthWeb`, `moduleAuthCheck`
+* Authentication work within `WebAuthModule` and can be set up using the so called `groups` - list entries which you can setup to support different auth modes. Bot will use **ALL GROUPS** specified in the config file, remove all groups you don't need.
 * Member filters for authentication are implemented using `Entities` logic: you can specify both IDs and names in one entities list. Note that alliance name/ticker should have `a:`prefix (`a:CONDI`) and corporation name/ticker should have `c:` prefix (`c:Starlane Limited`). Character name should be used without prefixes.
-* You can remove all properties/modules which is left untouched from default config file to lessen config size. Their values will be filled with defaults like in the default config file.
+* You can remove all properties/modules which is left untouched compared to default config file to lessen config size. Their values will be filled with defaults like in the default config file.
 * Sample config sections for all auth modes are available in the default settings file. 
 * We have **CONFIG EDITOR** tool to help with the configuration tuning. Get it with the latest release package.
 
 ### BASIC RULES
+* Group names and filter names withing a single group must be **unique**
 *  Auth groups will be checked according to their order in config file: top to bottom. Independent of the auth type (general, standing, titles, etc.).
 *  Allowed members in auth groups will be checked from top to bottom with the following priority: character, corporation, alliance
 * Guest groups should go last in the list or they will be chosen before latter groups
 * Guest groups must have empty `Entities` list (no more 0)!
 * `StopSearchingOnFirstMatch` now properly limits the search. If it is `false` when all members within a single group will be checked. This will allow to assign roles to user from multiple `AllowedMembers` entries form ONE group matching the criteria. If mentioned  property is `true` then only the first matching entry will be used to grant roles. The same rules applies to standings auth.
 * If user matches several criteria within the group and they contain `Titles`: only the 1st found entry with `Titles` auth will be selected and all other matches will be omitted
+
+
+### BEFORE WE START - CLEANUP AND AUTH CHECKS EXPLANATION
+Each group has several properties which can help you maintain clean and effective database.
+* `RemoveAuthIfTokenIsInvalid` - will strip user auth if his token is invalid. Can be helpful for auth groups which ask for ESI permissions and require users to always have valid ESI tokens in place.
+* `RemoveTokenIfTokenIsInvalid` - will delete user token from DB but leave auth data intact.
+
+Auth checks are controlled by several params. Usually you don't have to change them but some tuning can improve checks performance. Here's an explanation.
+* 2 min is an internal time interval when auth check is fired
+* `AuthTakeNumberOfUsersPerPass` (100 is default) is the maximum number of users checked during each pass
+* `authCheckIntervalMinutes` (60 min default) is the individual user check time interval. If users has been checked more that N minutes ago, he is valid for another check.
+* Using default values we can calculate maximum number of users to be checked per hour : 60/2*100 ~ 3000 users.
+
 
 Following auth modes are covered within this article:
 
