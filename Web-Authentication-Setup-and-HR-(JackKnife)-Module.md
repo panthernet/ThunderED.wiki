@@ -30,6 +30,7 @@ Auth checks are controlled by several params. Usually you don't have to change t
 * Using default values we can calculate maximum number of users to be checked per hour : 60/2*100 ~ 3000 users.
 
 
+### MODES LIST
 Following auth modes are covered within this article:
 
 * MODE1: General auth with no special permissions
