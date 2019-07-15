@@ -8,18 +8,6 @@
 * Sample config sections for all auth modes are available in the default settings file. 
 * We have **CONFIG EDITOR** tool to help with the configuration tuning. Get it with the latest release package.
 
-### BEFORE WE START - CLEANUP AND AUTH CHECKS EXPLANATION
-Each group has several properties which can help you maintain clean and effective database.
-* `RemoveAuthIfTokenIsInvalid` - will strip user auth if his token is invalid. Can be helpful for auth groups which ask for ESI permissions and require users to always have valid ESI tokens in place.
-* `RemoveTokenIfTokenIsInvalid` - will delete user token from DB but leave auth data intact.
-
-Auth checks are controlled by several params. Usually you don't have to change them but some tuning can improve checks performance. Here's an explanation.
-* 2 min is an internal time interval when auth check is fired
-* `AuthTakeNumberOfUsersPerPass` (100 is default) is the maximum number of users checked during each pass
-* `authCheckIntervalMinutes` (60 min default) is the individual user check time interval. If users has been checked more that N minutes ago, he is valid for another check.
-* Using default values we can roughly calculate maximum number of users to be checked per hour : 60/2*100 ~ 3000 users.
-
-
 ## TABLE OF CONTENTS
 Following auth modes and features are covered within this article:
 
@@ -32,6 +20,8 @@ Following auth modes and features are covered within this article:
 * MODE7: Auth by corp titles
 * SIMPLIFIED AUTH - fast and effective auth management feature
 * GENERAL TIPS FOR ALL MODULES
+* FEATURE - CLEANUP
+* FEATURE - GROUP UPGRADES
 * HR module setup
 
 **NOTE**: Groups order matters! Auth check will run from top to bottom.
@@ -106,6 +96,20 @@ All entries specified in this file will be automaticaly injected into existing a
 * Guest groups must have empty `Entities` list (no more 0)!
 * `StopSearchingOnFirstMatch` now properly limits the search. If it is `false` when all members within a single group will be checked. This will allow to assign roles to user from multiple `AllowedMembers` entries form ONE group matching the criteria. If mentioned  property is `true` then only the first matching entry will be used to grant roles. The same rules applies to standings auth.
 * If user matches several criteria within the group and they contain `Titles`: only the 1st found entry with `Titles` auth will be selected and all other matches will be omitted
+
+### FEATURE - CLEANUP AND AUTH CHECKS EXPLANATION
+Each group has several properties which can help you maintain clean and effective database.
+* `RemoveAuthIfTokenIsInvalid` - will strip user auth if his token is invalid. Can be helpful for auth groups which ask for ESI permissions and require users to always have valid ESI tokens in place.
+* `RemoveTokenIfTokenIsInvalid` - will delete user token from DB but leave auth data intact.
+
+Auth checks are controlled by several params. Usually you don't have to change them but some tuning can improve checks performance. Here's an explanation.
+* 2 min is an internal time interval when auth check is fired
+* `AuthTakeNumberOfUsersPerPass` (100 is default) is the maximum number of users checked during each pass
+* `authCheckIntervalMinutes` (60 min default) is the individual user check time interval. If users has been checked more that N minutes ago, he is valid for another check.
+* Using default values we can roughly calculate maximum number of users to be checked per hour : 60/2*100 ~ 3000 users.
+
+### FEATURE - GROUP UPGRADES
+Every group has `UpgradeGroupNames` and `DowngradeGroupNames` properties which accepts a list of auth group names. Every character authenticated under the group with these lists filled will also be eligible to pass an additional auth checks. He will pass checks for every group in `UpgradeGroupNames` first. If this check is successful user will change his affilation to corresponding group. If users auth is no longer valid he is eligible to pass auth checks for groups specified in `DowngradeGroupNames` list. Any successful auth will change his affilation to a new group as well.
 
 ## HR module setup
 Considering the above you can build your own "JackKnife" recruitment process for selected group as following:
