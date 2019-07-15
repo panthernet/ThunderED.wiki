@@ -9,7 +9,7 @@
 * We have **CONFIG EDITOR** tool to help with the configuration tuning. Get it with the latest release package.
 
 ### BASIC RULES
-* Group names and filter names withing a single group must be **unique**
+* Group names and filter names within a single group must be **unique**
 *  Auth groups will be checked according to their order in config file: top to bottom. Independent of the auth type (general, standing, titles, etc.).
 *  Allowed members in auth groups will be checked from top to bottom with the following priority: character, corporation, alliance
 * Guest groups should go last in the list or they will be chosen before latter groups
