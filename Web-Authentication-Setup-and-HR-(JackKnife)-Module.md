@@ -2,7 +2,7 @@
 
 ### GUIDELINES
 * REUQIREMENTS: Configured built-in web server, enabled and configured modules: `moduleWebServer`, `moduleAuthWeb`, `moduleAuthCheck`
-* Authentication work within `WebAuthModule` and can be set up using the so called `groups` - list entries which you can setup to support different auth modes. Bot will use **ALL GROUPS** specified in the config file, remove all groups you don't need.
+* Authentication work within `WebAuthModule` and can be set up using the so called `groups` - list entries which you can setup to support different auth modes. Bot will use **ALL GROUPS** specified in the config file, don't forget to remove groups you don't need.
 * Member filters for authentication are implemented using `Entities` logic: you can specify both IDs and names in one entities list. Note that alliance name/ticker should have `a:`prefix (`a:CONDI`) and corporation name/ticker should have `c:` prefix (`c:Starlane Limited`). Character name should be used without prefixes.
 * You can remove all properties/modules which is left untouched compared to default config file to lessen config size. Their values will be filled with defaults like in the default config file.
 * Sample config sections for all auth modes are available in the default settings file. 
