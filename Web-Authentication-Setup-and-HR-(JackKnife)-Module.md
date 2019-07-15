@@ -8,16 +8,6 @@
 * Sample config sections for all auth modes are available in the default settings file. 
 * We have **CONFIG EDITOR** tool to help with the configuration tuning. Get it with the latest release package.
 
-### BASIC RULES
-* Group names and filter names within a single group must be **unique**
-*  Auth groups will be checked according to their order in config file: top to bottom. Independent of the auth type (general, standing, titles, etc.).
-*  Allowed members in auth groups will be checked from top to bottom with the following priority: character, corporation, alliance
-* Guest groups should go last in the list or they will be chosen before latter groups
-* Guest groups must have empty `Entities` list (no more 0)!
-* `StopSearchingOnFirstMatch` now properly limits the search. If it is `false` when all members within a single group will be checked. This will allow to assign roles to user from multiple `AllowedMembers` entries form ONE group matching the criteria. If mentioned  property is `true` then only the first matching entry will be used to grant roles. The same rules applies to standings auth.
-* If user matches several criteria within the group and they contain `Titles`: only the 1st found entry with `Titles` auth will be selected and all other matches will be omitted
-
-
 ### BEFORE WE START - CLEANUP AND AUTH CHECKS EXPLANATION
 Each group has several properties which can help you maintain clean and effective database.
 * `RemoveAuthIfTokenIsInvalid` - will strip user auth if his token is invalid. Can be helpful for auth groups which ask for ESI permissions and require users to always have valid ESI tokens in place.
@@ -109,6 +99,13 @@ All entries specified in this file will be automaticaly injected into existing a
 * If you want to have custom Discord roles which are not specified in auth groups and not assigned automatically then you have several params to do so:
   * **exemptDiscordRoles**: if member has a role from this list it will not pass authentication at all meaning that this role will persist even if he will leave your corp/alliance. Manage these roles with caution.
   * **ManualAssignmentRoles** are roles which can be assigned to authed members within an auth group and will persist until member authentication is failed (due to leaving corp/alliance). These roles will be stripped when auth check is failed for the assigned member.
+* Group names and filter names within a single group must be **unique**
+*  Auth groups will be checked according to their order in config file: top to bottom. Independent of the auth type (general, standing, titles, etc.).
+*  Allowed members in auth groups will be checked from top to bottom with the following priority: character, corporation, alliance
+* Guest groups should go last in the list or they will be chosen before latter groups
+* Guest groups must have empty `Entities` list (no more 0)!
+* `StopSearchingOnFirstMatch` now properly limits the search. If it is `false` when all members within a single group will be checked. This will allow to assign roles to user from multiple `AllowedMembers` entries form ONE group matching the criteria. If mentioned  property is `true` then only the first matching entry will be used to grant roles. The same rules applies to standings auth.
+* If user matches several criteria within the group and they contain `Titles`: only the 1st found entry with `Titles` auth will be selected and all other matches will be omitted
 
 ## HR module setup
 Considering the above you can build your own "JackKnife" recruitment process for selected group as following:
