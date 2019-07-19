@@ -3,7 +3,7 @@ Make sure you've set up static `Data` folder correctly as mentioned in [Installa
 
 **TIP 1**: If you have customized language files consider specifying `"LanguageFilesFolder": "Data\Languages"` to store language files in static `Data` folder.
 
-### Linux upgrade steps
+### Linux OS update steps
 1. Backup `Languages` folder where your ThunderED src is located if you don't follow **TIP 1** mentioned above.
 2. Backup `edb.db` database file if you use SQLite DB (default).
 3. Update source code. You have two options here.
@@ -17,7 +17,7 @@ Make sure you've set up static `Data` folder correctly as mentioned in [Installa
 
 ## Windows
 
-### Windows upgrade steps
+### Windows OS update steps
 1. Backup `Languages` folder where your ThunderED installation is located if you don't follow **TIP 1** mentioned above.
 2. Backup `edb.db` database file if you use SQLite DB (default).
 3. Download [Latest Release](https://github.com/panthernet/ThunderED/releases) and unpack in the bot folder
