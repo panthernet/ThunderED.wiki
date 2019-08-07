@@ -27,8 +27,8 @@ Mail feed utilize the ESI API which require user responsible for feeding to auth
 1. Configure corresponding config section in **settings.json** file
 2. [Configure Web Server Module](https://github.com/panthernet/ThunderED/wiki/Web-Server-Module)
 3. Enable these modules in **config** section: 
-* "moduleWebServer": true
-* "moduleMail": true
+  * "moduleWebServer": true
+  * "moduleMail": true
 3. Goto web server main page and press **Mail Auth** button
 4. Auth on the CCP web site under the authorized character
 5. That's all. At this point the bot will get ESI refresh token and will use it to fetch mail.
