@@ -11,8 +11,8 @@
 * [Update Guide](https://github.com/panthernet/ThunderED/wiki/Update-Guide)
 
 ### Modules Setup
-* [Web Server Setup](https://github.com/panthernet/ThunderED/wiki/Web-Server-Setup)
-* [Notifications Feed](https://github.com/panthernet/ThunderED/wiki/Notifications-setup)
+* [Web Server Module Setup](https://github.com/panthernet/ThunderED/wiki/Web-Server-Module-Setup)
+* [Notifications Module Setup](https://github.com/panthernet/ThunderED/wiki/Notifications-Module-Setup)
 * [Mail Feed](https://github.com/panthernet/ThunderED/wiki/Mail-Setup)
 * [Contracts Feed](https://github.com/panthernet/ThunderED/wiki/Contracts-Feed-Setup)
 * [Killmail feed setup](https://github.com/panthernet/ThunderED/wiki/Killmails-Feed)
