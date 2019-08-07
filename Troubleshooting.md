@@ -5,11 +5,6 @@
 - If there's a problem related to EVE Notifications feed then find original notification message in `notifications_lg.log` log file and attach it to your report.
 - If your problem is related to the module configuration, make sure you attach corresponding config section from `settings.json` file to your report. You can omit sensitive data such as IDs but the general config layout will be helpful.
 
-### Console log spams "Starting Web Server" message
-This behavior means that bot app can't initialize built-in web server using the settings specified in **settings.json** file. Usually it means that specified port is being used by another application or is closed by your OS/router/provider/whatever. If your host machine don't have direct access to your internet IP (e.g. you use router hardware) may be it is wise to configure port forwarding to route requests from you external IP:PORT to internal network IP:PORt available to your host machine.
-
-WARNING: If you use Digital Ocean hosting please use search on #general channel on our Discord to solve possible IP/Port issues. In short: with DO you should add firewall rule to accept port 8000 as all ports there are closed by default.
-
 ### CPU load is very high when bot is running in a background (service)
 Set `"RunAsServiceCompatibility": true` in config file. This will disable all implemented console interactions and should lessen the CPU load.
 
