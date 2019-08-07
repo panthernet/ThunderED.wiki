@@ -26,7 +26,7 @@ Notifications utilize the ESI API which require user responsible for feeding to 
 
 ### SETUP
 1. Prepare corresponding config section in **settings.json** file
-2. [Prepare web server](https://github.com/panthernet/ThunderED/wiki/Web-Server-Module-Setup)
+2. [Prepare web server](https://github.com/panthernet/ThunderED/wiki/Web-Server-Module)
 3. Enable these modules in **config** section: 
 * "moduleWebServer": true
 * "moduleNotificationFeed": true
