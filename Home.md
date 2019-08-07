@@ -10,10 +10,10 @@
 * [Web Authentication Setup and HR(JackKnife) module](https://github.com/panthernet/ThunderED/wiki/Web-Authentication-Setup-and-HR-(JackKnife)-Module)
 * [Update Guide](https://github.com/panthernet/ThunderED/wiki/Update-Guide)
 
-### Modules Setup
-* [Web Server Module Setup](https://github.com/panthernet/ThunderED/wiki/Web-Server-Module-Setup)
-* [Notifications Module Setup](https://github.com/panthernet/ThunderED/wiki/Notifications-Module-Setup)
-* [Mail Feed](https://github.com/panthernet/ThunderED/wiki/Mail-Setup)
+### Modules
+* [Web Server Module](https://github.com/panthernet/ThunderED/wiki/Web-Server-Module)
+* [Notifications Module](https://github.com/panthernet/ThunderED/wiki/Notifications-Module)
+* [Mail Module](https://github.com/panthernet/ThunderED/wiki/Mail-Module)
 * [Contracts Feed](https://github.com/panthernet/ThunderED/wiki/Contracts-Feed-Setup)
 * [Killmail feed setup](https://github.com/panthernet/ThunderED/wiki/Killmails-Feed)
 * [EVE Chat Relay to Discord channels](https://github.com/panthernet/ThunderED/wiki/EVE-Chat-Relay-to-Discord-channels)
