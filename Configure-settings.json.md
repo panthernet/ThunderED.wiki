@@ -1,3 +1,6 @@
+# WARNING
+## Information here is a bit outdated. I will slowly move config section explanations to the corresponding articles highlighting individual modules.
+
 ### Updated according to bot version 1.3.4
 
 **HEY THERE!** We have a **CONFIG EDITOR** for this job. It might not be the best thing ever but will help you to understand settings and avoid errors. Tooltips and validation at hand! Check the latest bot release for a zip file.
@@ -297,25 +300,6 @@ This section contains settings for authentication process of *moduleAuthWeb* and
 
 ### "resources" section
 * This section defines some web resource URLs which the bot will use
-
-### "notificationFeedModule" section - settings for notifications module
-This module will feed authenticated character notifications into the specified Discord channels. Notifications could be filtered by type and redirected to different channels.
-
-* **checkIntervalInMinutes** - time interval in minutes to run new notifications check. Due to natural delay in notifications on CCP side it is not wise to set it lower than 2 minutes.
-* **groups** - the list of character keys which will be authorized to share their notifications
-  * **groupName1** - group names must be UNIQUE. Database check depends on this name, please set only once for better experience.
-    * **characterID** - numeric EVE character ID 
-    * **defaultDiscordChannelID** - numeric default Discord channel ID. All notifications filters will use this channel to send messages by default.
-    * **fetchLastNotifDays** - numeric number of days to fetch old notifications for newly registered feeder. 0 by default meaning no old notifications will be feeded.
-    * **filters** - the list of filters to sort incoming notifications.
-      * **filter1** - UNIQUE filter name. Database check depends on this name, please set only once for better experience.
-        * **DefaultMention** - default Discord mention command to use for this group
-        * **channelID** - numeric Discord channel ID to redirect messages. Leave 0 to use group default channel.
-        * **charMentions** - list of numeric EVE CHARACTER IDs to mention them in the message. Characters must be authed on the server for this to work thus allowing to get their Discord IDs. Leave empty to use **@everyone** mention.
-        * **roleMentions** - list of Discord role names to mention. Role must be configured in Discord to be mentionable.
-        * **notifications** - list of text notification types this filter has access to
-
- Each entry represents EVE official notification type name and channel value defining where to send the message. Only notification types listed in the default settings file are supported.
 
 ### "fleetupModule" section
 This module feeds FleetUp ops notifications into the specified channel.
