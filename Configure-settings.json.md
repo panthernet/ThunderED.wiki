@@ -157,23 +157,6 @@ This module is responsinle for JackKnife information storage and inspection
 * **DumpInvalidationInHours** - dumped members will be deleted from DB when these hours will pass. 0 value will disable clean up.
 * **SpiesMailFeedChannelId** - enables mail feed from spies into specified channel. Default value is 0 - disabled.
 
-### "mailModule" section
-This module allows authenticated characters to feed their in-game mail into the specified Discord channels. Mail will be filtered by specified labels which you can create and assign to you mails in-game.
-
-* **checkIntervalInMinutes** - interval in minutes to check for new mail
-* **authGroups** - character groups allowed to auth as mail feeders
-  * **group1** - group name
-    * **id** - character ID
-    * **includePrivateMail** - include private mail to this feed
-    * **DefaultChannel** - numeric Discord channel ID to feed all mail by default
-    * **DefaultMention** - default Discord mention to add to each mail
-    * **Filters** - the list of specific mail filters
-      * **filterName** - each name must be unique. All filter criterias are ADDITIVE.
-        * **FilterLabels** - list of in game EVE mail label names which will be used to mark and fetch mails
-        * **FilterSenders** - list of numeric 'FROM' character IDs to filter incoming mail
-        * **FilterMailList** - list of EVE ingame maillist names
-        * **FeedChannel** - numeric Discord channel ID to feed this mail. 0 to use default.
-
 ### "timersModule" section
 This module brings Timers web-page with the SSO auth and filterable read/edit access rights. You can use it to log and receive notifications about important upcoming timers.
 
