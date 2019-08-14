@@ -10,6 +10,6 @@ Keep in mind the following notes:
 1. Configure ThunderED settings. Enable **moduleWebServer** and **moduleChatRelay** modules in **config** section and add some relays to **chatRelayModule** section. Set EVE ingame channel name, Discord channel ID and pick some unique **relay code**.
 2. Send **TED_ChatRelay** app to users who will feed EVE chat messages. They will require to add and configure **settings.json** file:
   * **eveChannelName** - EVE ingame channel name equal to one in the bot relay settings
-  * **endpoint** - endpoint for ThunderED API with http://IP:PORT/chatrelay.php format
+  * **endpoint** - endpoint for ThunderED API with http://IP:PORT/chatrelay format
   * **code** - code from step #1 equal to one in the bot settings
 3. When user will run an app it will monitor file changes in the logs folder and transmit new messages to ThunderED bot endpoint.
