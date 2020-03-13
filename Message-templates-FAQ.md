@@ -48,4 +48,17 @@ This command will color our message frame in red ONLY when **{isLoss}** variable
 `#if !{isLoss} .WithColor(0x00ff00)`
 This command will color our message frame in green when it is not a loss KM but kill actually.
 
+**Special Variables**
+You can define your own variables in the template. Just make sure they're located in the beginning of the file.
+```
+#var one This is loss!
+#var two This is victory!
+```
+This code will create two variables with the names `one` and `two`. All that follows is counted as the value.
+Now you can refer to your variables in any text below including the conditional statements.
+```
+#if {isLoss} .AddField("{var:one}","Test");
+#if !{isLoss} .AddField("{var:two}","Test");
+```
+
 So to summarize this: if line starts with **#if** followed by some **{variable}** it means that conseqent command will be processed or not processed based on variable value at the time of command execution.
