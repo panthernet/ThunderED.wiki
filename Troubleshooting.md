@@ -5,6 +5,12 @@
 - If there's a problem related to EVE Notifications feed then find original notification message in `notifications_lg.log` log file and attach it to your report.
 - If your problem is related to the module configuration, make sure you attach corresponding config section from `settings.json` file to your report. You can omit sensitive data such as IDs but the general config layout will be helpful.
 
+### Bot is failing die to Discord exceptions
+As a temp solution you can:
+1. Assign an automated job (using Cron in Linux) to restart bot container
+2. Specify `docker run --restart always` flag when running container
+3. Use `Restarter` app provided up from the v1.4.9 release.
+
 ### CPU load is very high when bot is running in a background (service)
 Set `"RunAsServiceCompatibility": true` in config file. This will disable all implemented console interactions and should lessen the CPU load.
 
