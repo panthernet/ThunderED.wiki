@@ -62,3 +62,7 @@ Now you can refer to your variables in any text below including the conditional 
 ```
 
 So to summarize this: if line starts with **#if** followed by some **{variable}** it means that conseqent command will be processed or not processed based on variable value at the time of command execution.
+
+### Testing
+
+Use `!test km KILLMAIL.txt true` command under admin account where `KILLMAIL.txt` is the full name of the template file in *Templates/Messages* folder. True or false switch corresponds to a trigger for PVP/PVE variable inside template.
