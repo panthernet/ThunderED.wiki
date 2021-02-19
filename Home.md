@@ -8,6 +8,7 @@
 * [How to get all required data for settings](https://github.com/panthernet/ThunderED/wiki/How-to-get-all-required-data-for-settings)
 * [Configure settings.json](https://github.com/panthernet/ThunderED/wiki/Configure-settings.json)
 * [Web Authentication Setup and HR(JackKnife) module](https://github.com/panthernet/ThunderED/wiki/Web-Authentication-Setup-and-HR-(JackKnife)-Module)
+* [Translation files and overrides](https://github.com/panthernet/ThunderED/wiki/Translation-overrides)
 * [Update Guide](https://github.com/panthernet/ThunderED/wiki/Update-Guide)
 
 ### Modules
