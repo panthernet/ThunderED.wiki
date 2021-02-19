@@ -1,3 +1,20 @@
+### **Updated for V2.0.0**
+Web server is a built-in module that provides an access to a series of web pages required to authenticate or setup other modules. Everything that requires authentication through CCP services will also require a web server.
+
+### RELATED CONFIG SECTIONS
+- `webServerModule`
+
+### SETUP
+1. Open config file `settings.json`
+2. Find config section `WebServerModule` and set `WebExternalIP`/`WebExternalPort` properties. This will be your IP/Domain address and port to access ThunderED web server. By default HTTP protocol use port 80 and HTTPS protocol use port 443.
+3. Set `CcpAppClientId` and `CcpAppSecret` from the CCP application you created during setup process.
+4. Configure your OS /Docker/Router so the specified IP:PORT combination is accessible from the internet. If everything is set correctly then you will see initial web page by following the IP:PORT address.
+5. (Optional) You can enable `UseHTTPS` property to enable HTTP protocol through SSL. Keep in mind that you will need password protected SSL certificate (*.pfx) bound to your domain for this mode to work. You can specify certificate data using the `CertificatePath` and `CertificatePassword` properties.
+
+**WARNING**: If you use **Digital Ocean** hosting you should add firewall rule to accept connections on specified port as all ports in there are closed by default.
+
+
+
 ### **Updated for V1.4.2**
 
 ### DESCRIPTION
