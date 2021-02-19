@@ -20,6 +20,7 @@
 * [EVE Chat Relay to Discord channels](https://github.com/panthernet/ThunderED/wiki/EVE-Chat-Relay-to-Discord-channels)
 
 ### Other
+* [Web design overrides](https://github.com/panthernet/ThunderED/wiki/Web-design-overrides)
 * [Message templates FAQ](https://github.com/panthernet/ThunderED/wiki/Message-templates-FAQ)
 * [Administration commands](https://github.com/panthernet/ThunderED/wiki/Administration-commands)
 * [Troubleshooting](https://github.com/panthernet/ThunderED/wiki/Troubleshooting)
