@@ -40,8 +40,12 @@ You can also manually compile [.NET core source code](https://github.com/panther
     * Your docker container name will be: `panthernet/thundered:latest`
 3. Static data directory `/opt/thdwebserver` will be created automatically (or create it manually for older versions). Copy **settings.json** into newly created data directory. Static directory will be used to store sensitive data which might need to persist between updates or easily accessed by bot admin. This data includes: **settings.json**, **edb.db**, **_simplifiedAuth.txt**, **shipdata.json**, **custom_language.json**, **Templates/Messages/\*.\*** and **Logs** directory. Database file named `edb.db` will be created in this folder automatically if you use SQLite database (default). 
 4. Run bot in the mode you like:
-   * In the background: `docker run -d -p 8000:8000 -v /opt/thdwebserver:/app/ThunderED/Data CONTAINER_NAME`
-   * Debug: `docker run -p 8000:8000 -v /opt/thdwebserver:/app/ThunderED/Data CONTAINER_NAME`
+   * In the background: 
+    * For 2A: `docker run -d -p 8000:8000 -v /opt/thdwebserver:/app/ThunderED/Data CONTAINER_NAME`
+    * For 2B: `docker run -d -p 8000:8000 -v /opt/thdwebserver:/app/Data CONTAINER_NAME`
+   * Debug: 
+    * For 2A: `docker run -p 8000:8000 -v /opt/thdwebserver:/app/ThunderED/Data CONTAINER_NAME`
+    * For 2B: `docker run -p 8000:8000 -v /opt/thdwebserver:/app/Data CONTAINER_NAME`
    * CONTAINER_NAME - name of the container from either 2A. or 2B. section
 
 **WARNING: If you use Digital Ocean hosting please use search on #general channel on our Discord to solve possible IP/Port issues. In short: with DO you should add firewall rule to accept port 8000 as all ports there are closed by default.**
