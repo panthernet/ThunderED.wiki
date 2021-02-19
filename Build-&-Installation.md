@@ -1,4 +1,5 @@
 ### Updated according to bot version 2.0.0
+## **WARNING: `master` repo still contain v1! Current location of the v2.0 is the `dev` branch and docker images are located in `panthernet\THDWebServer`**. Make changes to commands in FAQ accordingly.
 
 You can get precompiled ThunderED versions from:
 1. [App release on GitHub](https://github.com/panthernet/ThunderED/releases)
@@ -22,7 +23,6 @@ You can also manually compile [.NET core source code](https://github.com/panther
 4. Run THDWebServer.exe
 
 ### Linux or Docker Installation Process
-**WARNING: Current location of the v2.0 is the `dev` branch and docker images located in `panthernet\THDWebServer`**
 1. Install Docker for Linux. It will pull .NET Core from the image.
    * Install Docker: `sh <(curl -fsSL get.docker.com)`
    * Download docker-compose: `sudo curl -L https://github.com/docker/compose/releases/download/1.21.2/docker-compose-$(uname -s)-$(uname -m) -o /usr/local/bin/docker-compose`
