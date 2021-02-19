@@ -15,7 +15,7 @@ Web server is a built-in module that provides an access to a series of web pages
 
 
 
-### **Updated for V1.4.2**
+### **FAQ for V1.4.2**
 
 ### DESCRIPTION
 Web server is a built-in module that provides an access to a series of web pages required to authenticate or setup other modules. You will need it for the following modules: `ModuleAuthWeb, ModuleNotificationFeed, ModuleTimers, ModuleMail, ModuleHRM, ModuleContractNotifications, ModuleWebConfigEditor, ModuleIndustrialJobs, etc.`
