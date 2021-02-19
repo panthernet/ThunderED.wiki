@@ -1,12 +1,12 @@
-**Updated for version 1.4.2**
+**Updated for version 2.0.0**
 
 ### GUIDELINES
-* REUQIREMENTS: Configured built-in web server, enabled and configured modules: `moduleWebServer`, `moduleAuthWeb`, `moduleAuthCheck`
+*** REQUIREMENTS**: Enabled and configured modules: `moduleAuthWeb`, `moduleAuthCheck`
 * Authentication work within `WebAuthModule` and can be set up using the so called `groups` - list entries which you can setup to support different auth modes. Bot will use **ALL GROUPS** specified in the config file, don't forget to remove groups you don't need.
 * Member filters for authentication are implemented using `Entities` logic: you can specify both IDs and names in one entities list. Note that alliance name/ticker should have `a:`prefix (`a:CONDI`) and corporation name/ticker should have `c:` prefix (`c:Starlane Limited`). Character name should be used without prefixes.
 * You can remove all properties/modules which are left untouched compared to default config file to lessen config size. Their values will be filled with defaults like in the default config file.
 * Sample config sections for all auth modes are available in the default settings file. 
-* We have **CONFIG EDITOR** tool to help with the configuration tuning. Get it with the latest release package.
+* We have **CONFIG EDITOR** tool to help with the configuration tuning. Get it with the latest release package on GitHub.
 
 ## TABLE OF CONTENTS
 Following auth modes and features are covered within this article:
@@ -79,8 +79,8 @@ Several rules:
   * **exemptDiscordRoles**: if member has a role from this list it will not pass authentication at all meaning that this role will persist even if he will leave your corp/alliance. Manage these roles with caution.
   * **ManualAssignmentRoles** are roles which can be assigned to authed members within an auth group and will persist until member authentication is failed (due to leaving corp/alliance). These roles will be stripped when auth check is failed for the assigned member.
 * Group names and filter names within a single group must be **unique**
-*  Auth groups will be checked according to their order in config file: top to bottom. Independent of the auth type (general, standing, titles, etc.).
-*  Allowed members in auth groups will be checked from top to bottom with the following priority: character, corporation, alliance
+* Auth groups will be checked according to their order in config file: top to bottom. Independent of the auth type (general, standing, titles, etc.).
+* Allowed members in auth groups will be checked from top to bottom with the following priority: character, corporation, alliance
 * Guest groups should go last in the list or they will be chosen before latter groups
 * Guest groups must have empty `Entities` list (no more 0)!
 * `StopSearchingOnFirstMatch` now properly limits the search. If it is `false` when all members within a single group will be checked. This will allow to assign roles to user from multiple `AllowedMembers` entries form ONE group matching the criteria. If mentioned  property is `true` then only the first matching entry will be used to grant roles. The same rules applies to standings auth.
@@ -88,8 +88,8 @@ Several rules:
 
 ### FEATURE - CLEANUP AND AUTH CHECKS EXPLANATION
 Each group has several properties which can help you maintain clean and effective database.
-* `RemoveAuthIfTokenIsInvalid` - will strip user auth if his token is invalid. Can be helpful for auth groups which ask for ESI permissions and require users to always have valid ESI tokens in place.
 * `RemoveTokenIfTokenIsInvalid` - will delete user token from DB but leave auth data intact.
+* `RemoveAuthIfTokenIsInvalid` - will strip user auth if his token is invalid. Can be helpful for auth groups which ask for ESI permissions and require users to always have valid ESI tokens in place.
 
 Auth checks are controlled by several params. Usually you don't have to change them but some tuning can improve checks performance. Here's an explanation.
 * 2 min is an internal time interval when auth check is fired
