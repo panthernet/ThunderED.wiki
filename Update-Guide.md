@@ -4,7 +4,7 @@ Make sure you've set up static `Data` folder correctly as mentioned in [Installa
 ### Linux OS update steps
 1. Backup `edb.db` database file if you use SQLite DB (default). Also keep in mind that you have backups available in `Backups` folder.
 2. Update source code. You have several options here.
-    1. Download source code from Git if you use Docker: `git pull https://github.com/panthernet/ThunderED`
+    1. Download source code from Git if you use Docker: `git pull`
     2. Download [Latest Release](https://github.com/panthernet/ThunderED/releases) if you use Releases and unpack in the bot folder
     3. Use docker hub image
 4. Update `settings.json` in `Data` directory. Read [Latest Release Notes](https://github.com/panthernet/ThunderED/blob/master/version.txt) for changes and look for new parameters.
