@@ -38,7 +38,7 @@ You can also manually compile [.NET core source code](https://github.com/panther
   * 2B. Pull latest pre-compiled version. You can also specify release version to grab exact release `docker pull panthernet/thundered:1.4.1`
     * Run `docker pull panthernet/thundered`
     * Your docker container name will be: `panthernet/thundered:latest`
-3. Static data directory `/opt/thdwebserver` will be created automatically (or create it manually for older versions). Copy **settings.json** into newly created data directory. Static directory will be used to store sensitive data which might need to persist between updates or easily accessed by bot admin. This data includes: **settings.json**, **edb.db**, **_simplifiedAuth.txt**, **shipdata.json**, **custom_language.json**, **Templates/Messages/\*.\*** and **Logs** directory. Database file named `edb.db` will be created in this folder automatically if you use SQLite database (default). 
+3. Create static data directory `/opt/thdwebserver` on your host. Copy **settings.json** into newly created data directory. Static directory will be used to store sensitive data which might need to persist between updates or easily accessed by bot admin. This data includes: **settings.json**, **edb.db**, **_simplifiedAuth.txt**, **shipdata.json**, **custom_language.json**, **Templates/Messages/\*.\*** and **Logs** directory. Database file named `edb.db` will be created in this folder automatically if you use SQLite database (default). 
 4. Run bot in the mode you like:
    * In the background: 
      * For 2A: `docker run -d -p 8000:8000 -v /opt/thdwebserver:/app/ThunderED/Data CONTAINER_NAME`
