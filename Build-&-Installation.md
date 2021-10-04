@@ -1,9 +1,8 @@
-### Updated according to bot version 2.0.0
-## **WARNING: `master` repo still contain v1! Current location of the v2.0 is the `dev` branch and docker images are located in `panthernet\THDWebServer`**. Make changes to commands in FAQ accordingly.
+### Updated according to bot version 2.0.11
 
 You can get precompiled ThunderED versions from:
 1. [App release on GitHub](https://github.com/panthernet/ThunderED/releases)
-2. [Docker image](https://hub.docker.com/r/panthernet/thdwebserver)
+2. [Docker image](https://hub.docker.com/r/panthernet/thundered)
 You can also manually compile [.NET core source code](https://github.com/panthernet/ThunderED) for different platforms.
 
 **Tip:** we have **config editor** to help with the setup available from GitHub releases. Go to [How to get all required data for settings](https://github.com/panthernet/ThunderED/wiki/How-to-get-all-required-data-for-settings) page to find out what settings you have to set.
