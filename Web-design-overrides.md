@@ -10,7 +10,7 @@ You can place files into the `CustomAssets` folder using the names of resources 
 
 You can also create other folders inside the `CustomAssets`:
 * Svg - put custom svg icons there to override default
-* Html - currently you can only put there `index.htm` which will override the landing page.
+* Html - currently you can only put there `index.html` which will override the landing page.
 
 Here's the default layout for `index.html`
 ```
