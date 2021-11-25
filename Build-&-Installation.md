@@ -1,4 +1,4 @@
-### Updated according to bot version 2.0.11
+### Updated according to bot version 2.0.13
 
 You can get precompiled ThunderED versions from:
 1. [App release on GitHub](https://github.com/panthernet/ThunderED/releases)
@@ -34,7 +34,7 @@ You can also manually compile [.NET core source code](https://github.com/panther
     * Go one folder up `cd ..`
     * Build from source code: `docker build -t thundered .`
     * Your docker container name will be: `thundered:latest`
-  * 2B. Pull latest pre-compiled version. You can also specify release version to grab exact release `docker pull panthernet/thundered:1.4.1`
+  * 2B. Pull latest pre-compiled version.
     * Run `docker pull panthernet/thundered`
     * Your docker container name will be: `panthernet/thundered:latest`
 3. Create static data directory `/opt/thdwebserver` on your host. Copy **settings.json** into newly created data directory. Static directory will be used to store sensitive data which might need to persist between updates or easily accessed by bot admin. This data includes: **settings.json**, **edb.db**, **_simplifiedAuth.txt**, **shipdata.json**, **custom_language.json**, **Templates/Messages/\*.\*** and **Logs** directory. Database file named `edb.db` will be created in this folder automatically if you use SQLite database (default). 
