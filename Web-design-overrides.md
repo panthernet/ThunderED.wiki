@@ -12,7 +12,7 @@ You can also create other folders inside the `CustomAssets`:
 * Svg - put custom svg icons there to override default
 * Html - currently you can only put there `index.html` which will override the landing page.
 
-Here's the default layout for `index.html`
+Here's the default layout for `index.html`. As you can notice there are some vars starting with `@` which will be replaced by system data on render.
 ```
 <div class="text-center" style="width: 800px; align-self: center;">
     <div class="pageHeader">
