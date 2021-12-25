@@ -27,7 +27,9 @@ Switch between your channels to get their IDs from URL.
 
 ### Bot ID
 1. Go to [settings](https://discordapp.com/developers/applications/me/create) and create new bot
-2. Remember **TOKEN** value on a BOT page in the menu (will be put into settings.json)
+2. Enable all intents
+![](https://media.discordapp.net/attachments/439331899631075329/772397073391288340/unknown.png)
+3. Remember **TOKEN** value on a BOT page in the menu (will be put into settings.json)
 
 ![](http://joxi.ru/p27W3GMhK0vYj2.jpg)
 3. Get Cient ID
