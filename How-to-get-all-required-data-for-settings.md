@@ -32,12 +32,12 @@ Switch between your channels to get their IDs from URL.
 3. Remember **TOKEN** value on a BOT page in the menu (will be put into settings.json)
 
 ![](http://joxi.ru/p27W3GMhK0vYj2.jpg)
-3. Get Cient ID
+4. Get Cient ID
 
 ![](http://joxi.ru/12MWN8Ghl4nQWr.jpg)
-4. Add Discord bot to you group using this link: https://discordapp.com/oauth2/authorize?&client_id=YOUR_BOT_CLIENT_ID&scope=bot&permissions=0 . Replace **YOUR_BOT_CLIENT_ID** by your Discord app client ID.
+5. Add Discord bot to you group using this link: https://discordapp.com/oauth2/authorize?&client_id=YOUR_BOT_CLIENT_ID&scope=bot&permissions=0 . Replace **YOUR_BOT_CLIENT_ID** by your Discord app client ID.
 
-5. **IMPORTANT!** Assign Discord role to the bot inside your group with the privileges to change roles, names, etc. (preferably Admin). Make sure this role is **on top** of the common member roles in the Discord group role settings window. The order of roles in the Discord settings window **is important**! Roles can't mess with the roles which are on top of them.
+6. **IMPORTANT!** Assign Discord role to the bot inside your group with the privileges to change roles, names, etc. (preferably Admin). Make sure this role is **on top** of the common member roles in the Discord group role settings window. The order of roles in the Discord settings window **is important**! Role can only make changes to the roles which are positioned below it.
 
 
 ## CCP IDs
