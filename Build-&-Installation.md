@@ -1,4 +1,4 @@
-### Updated according to bot version 2.0.13
+### Updated according to bot version 2.1.7
 
 You can get precompiled ThunderED versions from:
 1. [App release on GitHub](https://github.com/panthernet/ThunderED/releases)
@@ -37,14 +37,14 @@ You can also manually compile [.NET core source code](https://github.com/panther
   * 2B. Pull latest pre-compiled version.
     * Run `docker pull panthernet/thundered`
     * Your docker container name will be: `panthernet/thundered:latest`
-3. Create static data directory `/opt/thdwebserver` on your host. Copy **settings.json** into newly created data directory. Static directory will be used to store sensitive data which might need to persist between updates or easily accessed by bot admin. This data includes: **settings.json**, **edb.db**, **_simplifiedAuth.txt**, **shipdata.json**, **custom_language.json**, **Templates/Messages/\*.\*** and **Logs** directory. Database file named `edb.db` will be created in this folder automatically if you use SQLite database (default). 
+3. Create static data directories `/opt/thdwebserver` and `/opt/thdwebserver/CustomAssets` on your host. Copy **settings.json** into newly created data directory. Static directory will be used to store sensitive data which might need to persist between updates or easily accessed by bot admin. This data includes: **settings.json**, **edb.db**, **_simplifiedAuth.txt**, **shipdata.json**, **custom_language.json**, **Templates/Messages/\*.\*** and **Logs** directory. Database file named `edb.db` will be created in this folder automatically if you use SQLite database (default). 
 4. Run bot in the mode you like:
    * In the background: 
-     * For 2A: `docker run -d -p 8000:8000 -v /opt/thdwebserver:/app/ThunderED/Data CONTAINER_NAME`
-     * For 2B: `docker run -d -p 8000:8000 -v /opt/thdwebserver:/app/Data CONTAINER_NAME`
+     * For 2A: `docker run -d -p 8000:8000 -v /opt/thdwebserver:/app/ThunderED/Data -v /opt/thdwebserver/CustomAssets:/app/ThunderED/wwwroot/Assets/CustomAssetsMap CONTAINER_NAME`
+     * For 2B: `docker run -d -p 8000:8000 -v /opt/thdwebserver:/app/Data -v /opt/thdwebserver/CustomAssets:/app/wwwroot/Assets/CustomAssetsMap CONTAINER_NAME`
    * Debug: 
-     * For 2A: `docker run -p 8000:8000 -v /opt/thdwebserver:/app/ThunderED/Data CONTAINER_NAME`
-     * For 2B: `docker run -p 8000:8000 -v /opt/thdwebserver:/app/Data CONTAINER_NAME`
+     * For 2A: `docker run -p 8000:8000 -v /opt/thdwebserver:/app/ThunderED/Data -v /opt/thdwebserver/CustomAssets:/app/ThunderED/wwwroot/Assets/CustomAssetsMap CONTAINER_NAME`
+     * For 2B: `docker run -p 8000:8000 -v /opt/thdwebserver:/app/Data -v /opt/thdwebserver/CustomAssets:/app/wwwroot/Assets/CustomAssetsMap CONTAINER_NAME`
    * CONTAINER_NAME - name of the container from either 2A. or 2B. section
 
 **WARNING: If you use Digital Ocean hosting please use search on #general channel on our Discord to solve possible IP/Port issues. In short: with DO you should add firewall rule to accept port 8000 as all ports there are closed by default.**
