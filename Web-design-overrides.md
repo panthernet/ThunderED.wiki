@@ -1,8 +1,9 @@
-**Updated for ThunderED v2.0.13**
+### **Updated for ThunderED v2.1.7**
 
 All resources which are available to the web shell are located in a single root folder `wwwroot`. There are several key folders inside:
 * Assets - contains default resources
-* CustomAssets - folder for the custom resources
+* CustomAssets - folder for the custom web resources
+* CustomAssetsMap - static mapping folder for the custom web resources accessed from the static `Data/CustomAssets` folder. Use it instead of `CustomAssets` if you want to store assets outside of container in static Data folder
 * css - contains default CSS style files
 * Fonts - contains all fonts
 
